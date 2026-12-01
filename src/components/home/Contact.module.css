@@ -1,0 +1,20 @@
+.section { padding: 20px 0 12px; }
+.panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:clamp(28px,5vw,76px); padding:clamp(24px,4vw,58px); border:1px solid #d7b58d70; border-radius:24px 76px 24px 24px; background:radial-gradient(ellipse at 98% 0%,#67488c42,transparent 66%),linear-gradient(125deg,#151b2d,#161622cc); }
+.intro h2 { font-size:clamp(2.4rem,4.4vw,5rem); line-height:1.08; letter-spacing:-.04em; margin:15px 0 22px; }
+.intro > p:not(:first-child) { font-size:1rem; line-height:1.7; color:#d2cbd8; }
+.location { display:flex; align-items:center; gap:9px; color:#e6c092; margin-top:24px; font-size:.9rem; }
+.intro .notice { margin-top:22px; padding-top:18px; border-top:1px solid #d7b58d33; font-size:.82rem!important; }
+.form,.result { display:grid; gap:15px; align-content:start; min-width:0; }
+.form label { display:grid; gap:8px; font-size:.86rem; color:#e9e2dd; }
+.form label small { color:var(--muted); font-size:.72rem; }
+.form select,.form textarea { color:#f5f1eb; background:#0e111ccc; border:1px solid #d7b58d48; border-radius:12px; padding:13px; font:inherit; width:100%; min-width:0; color-scheme:dark; }
+.form select { min-height:48px; }
+.form textarea { resize:vertical; line-height:1.5; }
+.result { border-top:1px solid #d7b58d44; padding-top:16px; }
+.result p { color:var(--muted); font-size:.77rem; line-height:1.5; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; }
+.footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:24px 4px 10px; font-size:.74rem; color:var(--muted); }
+.footer img { width:100px; height:auto; }
+.footer a { color:#e6c092; min-height:44px; display:flex; align-items:center; }
+@media(max-width:1000px){ .panel { grid-template-columns:1fr; gap:26px; } }
+@media(max-width:760px){ .section{padding:10px 0;} .panel{border-radius:20px 48px 20px 20px;padding:24px 18px;} .intro h2{font-size:clamp(2.2rem,8.5vw,3.3rem);} .form select,.form textarea{font-size:16px;} .footer{justify-content:center;text-align:center;} }
