@@ -48,3 +48,14 @@ Extract the supplied `eldire-reference-assets.zip` into the repository root, pre
 No environment variables are required for the initial homepage.
 
 Cloudflare Pages automatic deployments use the `main` branch.
+
+## High-resolution background assets
+
+Place the four WebP files from the high-resolution background asset pack in `public/images/`:
+
+- `page-background-4k.webp` (3840 × 2160)
+- `sidebar-background-4k.webp` (2160 × 3840)
+- `page-background-mobile.webp` (1920 × 1080; optional landscape asset)
+- `sidebar-background-mobile.webp` (1080 × 1920; used for the phone layout and mobile drawer)
+
+These are upscaled from the approved generated background images, not native 4K photographs. Until the new assets are uploaded, the original mountain crop remains as a CSS fallback. Decorative backgrounds are separate from portfolio photography.

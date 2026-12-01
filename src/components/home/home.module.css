@@ -115,3 +115,69 @@ a.serviceCard:hover { border-color: var(--accent-text); }
   .galleryItem:not(:first-child) { display:none; }
   .wave { margin-right:-12px; }
 }
+
+/* Let the new shared atmospheric background show through the hero fade. */
+@media (min-width: 761px) {
+  .heroShade {
+    background: linear-gradient(90deg,rgba(14,17,28,.95) 0%,rgba(14,17,28,.87) 37%,rgba(14,17,28,.70) 43%,rgba(14,17,28,.30) 55%,transparent 71%),linear-gradient(0deg,#0e111c 0%,transparent 22%);
+  }
+}
+@media (min-width:761px) and (max-width:1000px) {
+  .serviceGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .serviceCard { aspect-ratio:4/5; min-height:238px; }
+  .serviceContent { padding:16px; }
+  .serviceContent h3 { font-size:clamp(1.45rem,2.4vw,2rem); }
+  .serviceContent p { font-size:.65rem; }
+}
+@media (max-width:760px) {
+  .hero { min-height: 0; display: flex; flex-direction:column; align-items:stretch; padding: 0; border: 1px solid var(--glass-border); border-radius: 20px; background:#0e111cd9; }
+  .heroPhoto { position:relative; inset:auto; z-index:0; width:100%; height:clamp(220px,74vw,430px); overflow:hidden; }
+  .heroPhoto img { width:100%; height:100%; object-fit:cover; object-position:center 30% !important; }
+  .heroPhoto::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#0e111c,transparent 40%); pointer-events:none; }
+  .heroShade { display:none; }
+  .heroContent { z-index:1; width:100%; max-width:none; padding:0 clamp(16px,5vw,28px) 25px; margin-top:-24px; }
+  .heroEyebrow { font-size:clamp(.53rem,2.2vw,.65rem); letter-spacing:.14em; gap:8px; white-space:normal; margin-bottom:15px; }
+  .heroEyebrow span { flex-shrink:0; width:20px; }
+  .hero h1 { font-size:clamp(2.15rem,9vw,4rem); line-height:1.04; letter-spacing:-.035em; margin-bottom:16px; }
+  .hero h1 em { font-size:.79em; white-space:normal; }
+  .heroCopy { font-size:.95rem; line-height:1.6; margin-bottom:20px; }
+  .heroContent :global(.button-row) { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+  .heroContent :global(.button) { justify-content:center; width:100%; min-height:48px; padding:11px 14px; font-size:.86rem; }
+  .collections { margin-top:14px; }
+  .serviceGrid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:10px; }
+  .serviceCard { min-width:0; min-height:clamp(225px,65vw,330px); aspect-ratio:auto; border-radius:15px; }
+  .serviceContent { min-height:0; padding:14px 12px; }
+  .serviceContent h3 { font-size:clamp(1.22rem,5vw,1.9rem); overflow-wrap:normal; }
+  .serviceContent p { min-height:0; font-size:.65rem; letter-spacing:.08em; line-height:1.45; }
+  .serviceIcon { width:24px; height:24px; margin-bottom:7px; }
+  .status { max-width:calc(100% - 14px); font-size:.63rem; padding:5px 7px; }
+  .cardArrow { margin-top:6px; }
+  .values { margin:22px 0 30px; gap:18px 0; }
+  .value { min-width:0; padding:6px 8px; }
+  .value h3 { font-size:clamp(1rem,4vw,1.25rem); }
+  .value p { font-size:.76rem; line-height:1.5; }
+  .featuredTitle { font-size:.79rem; letter-spacing:.22em; gap:12px; }
+  .featuredTitle span { width:30px; }
+  .galleryFrame { position:relative; display:block; margin-top:16px; }
+  .gallery { padding:0; gap:0; }
+  .galleryItem { aspect-ratio:4/3; transform:none; border-radius:15px; }
+  .galleryItem img { transform:none; }
+  .galleryArrow { position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:42px; height:42px; background:#131624df; }
+  .galleryArrow:first-child { left:9px; }
+  .galleryArrow:last-child { right:9px; }
+  .dots { padding-top:12px; gap:3px; }
+  .dots button { width:28px; height:28px; position:relative; background:transparent!important; box-shadow:none!important; }
+  .dots button::after { content:""; position:absolute; width:8px; height:8px; border-radius:50%; background:#85808e; inset:0; margin:auto; }
+  .dots button[aria-pressed="true"]::after { background:#eac99e; box-shadow:0 0 8px #f4c88a; }
+  .wave { margin:0; height:70px; }
+  .about { grid-template-columns:minmax(0,1fr); gap:6px; padding:24px 4px 30px; }
+  .aboutCopy { font-size:.95rem; line-height:1.7; }
+  .contact { margin-top:24px; padding:22px 18px; gap:16px; }
+  .contact h2 { font-size:clamp(2rem,8vw,3rem); }
+  .footer { gap:8px; margin-top:8px; }
+}
+@media (max-width:350px) {
+  .serviceGrid { grid-template-columns:1fr; }
+  .serviceCard { min-height:265px; }
+  .hero h1 { font-size:2rem; }
+}

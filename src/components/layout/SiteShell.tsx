@@ -17,9 +17,18 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const media = window.matchMedia("(min-width: 761px)");
+    const onResize = () => { if (media.matches) setMobileOpen(false); };
+    media.addEventListener("change", onResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+      media.removeEventListener("change", onResize);
+    };
   }, [mobileOpen]);
 
   function toggle() {
