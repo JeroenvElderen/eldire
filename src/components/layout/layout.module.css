@@ -172,15 +172,15 @@
 @media (min-width: 761px) {
   .shell::before {
     background:
-      radial-gradient(ellipse at 86% 78%,rgba(105,66,143,.22),transparent 46%),
-      radial-gradient(ellipse at 12% 4%,rgba(45,62,107,.13),transparent 40%),
+      radial-gradient(ellipse at 86% 78%,rgba(105,66,143,.30),transparent 50%),
+      radial-gradient(ellipse at 12% 4%,rgba(45,62,107,.19),transparent 40%),
       linear-gradient(180deg,rgba(9,11,19,.78),rgba(10,12,20,.89) 48%,rgba(10,12,20,.84)),
       url('/images/page-background-4k.webp') center bottom / cover no-repeat,
       #0e111c;
   }
   .sidebar {
-    border-color: #c3b0d281;
-    box-shadow: inset 0 1px 5px #f1d0a47a,inset 0 -1px 8px #a28bc245,0 10px 32px #0007,0 0 18px #8f6fa31c;
+    border-color: #c3b0d29e;
+    box-shadow: inset 0 1px 6px #f1d0a4a8,inset 0 -1px 8px #a28bc266,0 10px 32px #0007,0 0 18px #8f6fa326;
   }
   .sidebar::after {
     content: "";
@@ -188,8 +188,21 @@
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    background: radial-gradient(ellipse 75% 9% at 91% 0%,#f0c18c40,transparent 100%);
-    box-shadow: inset -1px 0 4px #ecc79d2b;
+    background: radial-gradient(ellipse 85% 8% at 90% 0%,#f0c18c80,transparent 100%),radial-gradient(ellipse 75% 10% at 40% 100%,#9870bd28,transparent 100%);
+    box-shadow: inset -1px 0 4px #ecc79d40;
+  }
+  /* The unmodified dark-ink SVG still needs a light surface. Use a
+     feathered, edge-free glass highlight instead of a solid logo tile. */
+  .brand .approvedLogo {
+    background: radial-gradient(ellipse at center,#e4dfec 12%,#d2cadf 54%,#b4a8ca75 77%,transparent 100%);
+    border: 0;
+    border-radius: 22px;
+    padding: 10px;
+    box-shadow: none;
+  }
+  .sidebar[data-compact="true"] .brand .approvedLogo {
+    padding: 5px;
+    border-radius: 12px;
   }
   .navLink[aria-current] {
     background: linear-gradient(115deg,#51413080,#25232edb 57%,#c9975f62);

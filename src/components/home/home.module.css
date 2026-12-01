@@ -317,37 +317,43 @@ a.serviceCard:hover { border-color: var(--accent-text); }
 /* Desktop luxury refinement. Keep the approved mobile composition untouched. */
 @media (min-width: 761px) {
   .hero { overflow: visible; aspect-ratio: 1.86; }
-  .heroPhoto { inset: 0 0 -7%; overflow: hidden; }
+  .heroPhoto { inset: 0 0 -14%; overflow: hidden; }
   .heroPhoto img {
     width: auto;
     height: 100%;
     max-width: none;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 29%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 29%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.62) 19%, #000 39%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.62) 19%, #000 39%);
   }
   .heroPhoto::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg,transparent 71%,rgba(14,17,28,.15) 83%,#10121f 100%);
+    background: linear-gradient(180deg,transparent 66%,rgba(14,17,28,.10) 79%,rgba(14,17,28,.80) 97%,#10121f 100%);
     pointer-events: none;
   }
   .heroShade {
-    background: linear-gradient(90deg,#0e111c 0%,rgba(14,17,28,.93) 30%,rgba(14,17,28,.60) 42%,rgba(14,17,28,.13) 55%,transparent 69%);
+    background: linear-gradient(90deg,#0e111c 0%,rgba(14,17,28,.96) 23%,rgba(14,17,28,.69) 36%,rgba(14,17,28,.19) 49%,transparent 66%);
   }
   .heroContent { padding-bottom: clamp(36px,5cqw,65px); }
   .heroEyebrow span { background: linear-gradient(90deg,transparent,#dfbc90); }
   .heroEyebrow span:last-child { background: linear-gradient(90deg,#dfbc90,transparent); }
-  .hero h1 { text-shadow: 0 2px 24px #0e111c75; }
-  .hero h1 em { color: #e8c496; }
+  .hero h1 {
+    font-family: "Cormorant Garamond", "Baskerville", "Baskerville Old Face", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -.018em;
+    line-height: 1.02;
+    text-shadow: 0 2px 18px #090b17b3;
+  }
+  .hero h1 em { color: #ecc99c; font-weight: 400; }
   .heroContent :global(.button-primary) { box-shadow: inset 0 1px 5px #fff6,0 3px 20px #e6bc7938; }
   .heroContent :global(.button-glass) { background: #10131d66; border-color: #e5d9c8a8; }
   .collections { margin-top: -3px; }
   .serviceGrid { gap: clamp(12px,1.3vw,20px); }
   .serviceCard {
-    border: 1px solid #dcbba98f;
+    border: 1px solid #dcbba9ad;
     border-radius: 17px;
-    background: linear-gradient(155deg,#302b30,#171a28 58%,#242132);
+    background: linear-gradient(155deg,#302b30,#171a28 53%,#282333);
     box-shadow: inset 0 1px 5px #eed8b835, inset 0 -3px 12px #b58bba1f, 0 7px 22px #08091154;
   }
   .serviceCard::after {
@@ -359,10 +365,17 @@ a.serviceCard:hover { border-color: var(--accent-text); }
     box-shadow: inset 0 1px 2px #ffe2b65c,inset 0 -1px 4px #b9a2c746;
   }
   .serviceCard:nth-child(4) { border-color: #bf92d69c; }
-  .servicePhoto { height: 66%; object-position: center top !important; }
-  .serviceShade { background: linear-gradient(0deg,#1b1c29 0%,#201d2bea 23%,#211e2cbd 38%,#17182644 55%,transparent 76%); }
+  .servicePhoto {
+    height: 82%;
+    object-position: center top !important;
+    mask-image: linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.78) 65%,transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.78) 65%,transparent 100%);
+  }
+  .serviceShade {
+    background: linear-gradient(0deg,#20202e 0%,rgba(32,30,44,.96) 17%,rgba(31,29,42,.73) 32%,rgba(22,24,37,.22) 53%,transparent 76%);
+  }
   .serviceContent { padding: clamp(13px,1.5vw,23px); min-height: 42%; }
-  .serviceContent h3 { font-size: clamp(1.35rem,1.85vw,2.2rem); }
+  .serviceContent h3 { font-family: "Cormorant Garamond", "Baskerville", "Iowan Old Style", Georgia, serif; font-size: clamp(1.35rem,1.85vw,2.2rem); }
   .serviceContent p { font-size: clamp(.6rem,.7vw,.76rem); letter-spacing: .16em; }
   .serviceIcon { filter: drop-shadow(0 1px 4px #ddb17f35); }
   .status { background: #121421d9; border-color: #d7bc914d; }
@@ -385,10 +398,19 @@ a.serviceCard:hover { border-color: var(--accent-text); }
   }
   .galleryArrow { width: 37px; height: 37px; border-color: #e2bc8c; box-shadow: 0 0 12px #d4ae7e21; }
   .galleryArrow:hover { background: #342a35; }
-  .wave { height: clamp(105px,12vw,180px); }
+  .wave { height: clamp(105px,12vw,180px); position: relative; isolation: isolate; }
+  .wave::before {
+    content: "";
+    position: absolute;
+    inset: 12% 0 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at 68% 66%,#8050ad42,transparent 55%),radial-gradient(ellipse at 91% 24%,#d1a56d1f,transparent 32%);
+    pointer-events: none;
+  }
   .wave svg { overflow: visible; }
-  .wave svg path:nth-of-type(2) { stroke-width: 2; filter: drop-shadow(0 0 3px #f5ce92a8) drop-shadow(0 0 9px #9770c560); }
-  .wave svg path:first-of-type { filter: drop-shadow(0 -5px 22px #7553a33d); }
+  .wave svg path:nth-of-type(2) { stroke-width: 2.4; filter: drop-shadow(0 0 2px #f5ce92d9) drop-shadow(0 0 7px #b084e4a8) drop-shadow(0 0 16px #8454b75c); }
+  .wave svg path:first-of-type { filter: drop-shadow(0 -5px 22px #7553a36b); }
+  .wave svg path:nth-of-type(3) { stroke-opacity: .56; stroke-width: 1.2; filter: drop-shadow(0 0 6px #ad75e2); }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
   .hero { overflow: hidden; }
