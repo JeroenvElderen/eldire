@@ -46,3 +46,5 @@ Extract the supplied `eldire-reference-assets.zip` into the repository root, pre
 - Typography uses system fallbacks until licensed font files are supplied. No third-party font requests at build time.
 
 No environment variables are required for the initial homepage.
+
+Cloudflare Pages automatic deployments use the `main` branch.
