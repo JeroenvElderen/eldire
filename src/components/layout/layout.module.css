@@ -92,3 +92,14 @@
   .mobileClose { display:grid; align-self:flex-end; }
   .backdrop { display:block; position:fixed; inset:0; background:#070811a8; border:0; z-index:29; }
 }
+
+/* The official artwork has dark lettering; a soft lavender glass backing
+   provides contrast without changing any of the vector artwork. */
+.brand .approvedLogo, .mobileWordmark img {
+  background: linear-gradient(145deg, #e1dce9, #bdb8cd);
+  padding: 8px;
+  border: 1px solid #e8dfef66;
+  border-radius: 12px;
+}
+.sidebar[data-compact="true"] .brand .approvedLogo { padding: 4px; border-radius: 9px; }
+.mobileWordmark img { padding: 3px 6px; border-radius: 7px; }
