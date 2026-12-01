@@ -116,40 +116,93 @@ a.serviceCard:hover { border-color: var(--accent-text); }
   .wave { margin-right:-12px; }
 }
 
-/* Desktop: the approved Shepherd photograph is the dominant hero
-   background, feathered into the dark canvas rather than a separate tile. */
+/* Desktop hero follows the approved mockup's roughly 1.9:1 content
+   proportions. Use the actual image aspect ratio instead of zooming into it.
+   Container-relative typography responds to the collapsible sidebar. */
 @media (min-width: 761px) {
   .hero {
-    min-height: clamp(420px, 40vw, 600px);
+    container-type: inline-size;
+    aspect-ratio: 1.9;
+    min-height: 390px;
     background: transparent;
     border: 0;
     border-radius: 0;
+    align-items: center;
   }
   .heroPhoto {
-    inset: 0 0 0 26%;
+    inset: 0 0 0 39%;
     z-index: 0;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 21%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 21%);
   }
   .heroPhoto img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center 32% !important;
+    object-fit: contain;
+    object-position: right top !important;
   }
   .heroShade {
     z-index: 1;
     pointer-events: none;
     background:
-      linear-gradient(90deg,#0e111c 0%,rgba(14,17,28,.94) 27%,rgba(14,17,28,.55) 43%,rgba(14,17,28,.06) 61%,transparent 78%),
-      linear-gradient(0deg,#0e111c 0%,rgba(14,17,28,.22) 12%,transparent 30%);
+      linear-gradient(90deg,#0e111c 0%,#0e111c 35%,rgba(14,17,28,.76) 42%,rgba(14,17,28,.16) 50%,transparent 60%),
+      linear-gradient(0deg,#0e111c 0%,rgba(14,17,28,.14) 7%,transparent 17%);
   }
   .heroContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
     z-index: 2;
-    width: 60%;
-    max-width: 760px;
-    padding: 42px 12px 50px clamp(16px,2.4vw,36px);
+    width: 55%;
+    max-width: none;
+    padding: clamp(20px,3cqw,42px) 0 clamp(28px,4cqw,55px) clamp(12px,2.2cqw,32px);
   }
+  .heroEyebrow {
+    gap: clamp(8px,1.3cqw,16px);
+    font-size: clamp(.55rem,.9cqw,.83rem);
+    letter-spacing: .28em;
+    margin-bottom: clamp(20px,3.8cqw,48px);
+  }
+  .heroEyebrow span {
+    flex-shrink: 0;
+    width: clamp(14px,5.5cqw,76px);
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem,6.35cqw,7.5rem);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -.025em;
+    margin: 0 0 clamp(15px,2.5cqw,32px);
+  }
+  .hero h1 em {
+    font-size: .84em;
+    white-space: nowrap;
+    letter-spacing: -.03em;
+    margin-top: 3px;
+  }
+  .heroCopy {
+    max-width: 43cqw;
+    font-size: clamp(.9rem,1.83cqw,1.3rem);
+    line-height: 1.48;
+    margin-bottom: clamp(18px,2.6cqw,34px);
+  }
+  .heroContent :global(.button-row) {
+    gap: clamp(8px,1.6cqw,18px);
+    flex-wrap: wrap;
+  }
+  .heroContent :global(.button) {
+    min-height: clamp(42px,4.7cqw,58px);
+    padding: 10px clamp(11px,1.6cqw,23px);
+    gap: clamp(6px,.8cqw,11px);
+    font-size: clamp(.72rem,1.4cqw,.97rem);
+    white-space: nowrap;
+  }
+}
+@media (min-width:761px) and (max-width:1000px) {
+  .hero { min-height: 360px; }
+  .heroEyebrow { letter-spacing: .14em; }
+  .heroEyebrow span { width: 14px; }
   .hero h1 em { white-space: normal; }
 }
 @media (min-width:761px) and (max-width:1000px) {
