@@ -130,23 +130,31 @@ a.serviceCard:hover { border-color: var(--accent-text); }
     align-items: center;
   }
   .heroPhoto {
-    inset: 0 0 0 39%;
+    inset: 0;
     z-index: 0;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 21%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 21%);
+    pointer-events: none;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
   .heroPhoto img {
-    width: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
     height: 100%;
     object-fit: contain;
     object-position: right top !important;
+    /* Fade the actual image edge, not the empty contain box. */
+    mask-image: linear-gradient(90deg, transparent 0%, #000 27%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 27%);
   }
   .heroShade {
     z-index: 1;
     pointer-events: none;
     background:
-      linear-gradient(90deg,#0e111c 0%,#0e111c 35%,rgba(14,17,28,.76) 42%,rgba(14,17,28,.16) 50%,transparent 60%),
-      linear-gradient(0deg,#0e111c 0%,rgba(14,17,28,.14) 7%,transparent 17%);
+      linear-gradient(90deg,#0e111c 0%,#0e111c 34%,rgba(14,17,28,.75) 43%,rgba(14,17,28,.16) 54%,transparent 65%),
+      linear-gradient(0deg,#0e111c 0%,rgba(14,17,28,.35) 8%,transparent 24%);
   }
   .heroContent {
     display: flex;
@@ -213,12 +221,53 @@ a.serviceCard:hover { border-color: var(--accent-text); }
   .serviceContent p { font-size:.65rem; }
 }
 @media (max-width:760px) {
-  .hero { min-height: 0; display: flex; flex-direction:column; align-items:stretch; padding: 0; border: 1px solid var(--glass-border); border-radius: 20px; background:#0e111cd9; }
-  .heroPhoto { position:relative; inset:auto; z-index:0; width:100%; height:clamp(220px,74vw,430px); overflow:hidden; }
-  .heroPhoto img { width:100%; height:100%; object-fit:cover; object-position:center 30% !important; }
-  .heroPhoto::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#0e111c,transparent 40%); pointer-events:none; }
+  /* Full-bleed photographic background, with content layered above it.
+     Do not turn the photograph into a separate card or flow element. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 0;
+    display: block;
+    margin-inline: -12px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+  .heroPhoto {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 450 / 465;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .heroPhoto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center top !important;
+  }
+  .heroPhoto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,transparent 48%,rgba(14,17,28,.20) 65%,rgba(14,17,28,.85) 86%,#0e111c 100%);
+    pointer-events: none;
+  }
   .heroShade { display:none; }
-  .heroContent { z-index:1; width:100%; max-width:none; padding:0 clamp(16px,5vw,28px) 25px; margin-top:-24px; }
+  .heroContent {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: none;
+    padding: clamp(235px,75vw,560px) clamp(22px,6vw,36px) 20px;
+    margin: 0;
+  }
   .heroEyebrow { font-size:clamp(.53rem,2.2vw,.65rem); letter-spacing:.14em; gap:8px; white-space:normal; margin-bottom:15px; }
   .heroEyebrow span { flex-shrink:0; width:20px; }
   .hero h1 { font-size:clamp(2.15rem,9vw,4rem); line-height:1.04; letter-spacing:-.035em; margin-bottom:16px; }
