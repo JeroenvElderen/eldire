@@ -30,3 +30,8 @@ section[id] { scroll-margin-top: 20px; }
 .preview-note { color: var(--muted); font-size: .75rem; margin-top: 12px; }
 @media (max-width: 760px) { section[id] { scroll-margin-top: 86px; } .section-heading { align-items: start; gap: 12px; } .section-heading-aside { max-width: 44%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+.button { border-radius: 999px; gap: 10px; min-height: 46px; }
+.button-primary { color: #14131d; background: linear-gradient(150deg,#f4d8ae,#c69c6a); border-color: #eac99e; box-shadow: inset 0 1px 5px #fff5, 0 0 18px #e6c09228; }
+.button-primary:hover { border-color: #ffe3b9; background: linear-gradient(150deg,#ffe4bf,#d5ac7d); }
+.button-glass { border-color: #d3c3b885; background: #10131d66; }

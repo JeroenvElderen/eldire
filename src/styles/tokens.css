@@ -16,3 +16,5 @@
   --outer-gap: 16px;
   --panel-radius: 20px;
 }
+
+:root { --canvas: #0e111c; --glass-border: rgba(209,186,160,.28); --glass-surface: rgba(22,25,39,.84); --accent-text: #e6c092; --sidebar-width: 220px; --sidebar-compact: 72px; --outer-gap: 16px; --panel-radius: 24px; }

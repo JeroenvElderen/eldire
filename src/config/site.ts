@@ -3,8 +3,8 @@ export const site = {
   location: "Wicklow, Ireland",
   description: "Timeless photography inspired by genuine emotion, connection and individuality. Dog and animal photography in Wicklow, Ireland.",
   // Set to the original approved PNG path once the asset is supplied.
-  logo: null as string | null,
-  compactLogo: null as string | null,
+  logo: "/images/eldire-logo.webp" as string | null,
+  compactLogo: "/images/eldire-mark.webp" as string | null,
   // Add real contact details before accepting enquiries.
   email: null as string | null,
   instagram: null as string | null,

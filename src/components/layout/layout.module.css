@@ -46,3 +46,21 @@
   .mobileClose { display: grid; }
   .backdrop { display: block; position: fixed; inset: 0; background: #070811a8; border: 0; z-index: 29; }
 }
+
+.shell { background: radial-gradient(ellipse at 95% 0%, #65436b24, transparent 30%), radial-gradient(ellipse at 82% 75%, #67488c26, transparent 42%), #0e111c; }
+.sidebar { background: linear-gradient(180deg,#141823 0%,#10141fe8 47%,#14182655 72%,#151623e8 100%), url('/images/sidebar.webp') center bottom 42px/100% auto no-repeat, linear-gradient(150deg,#151b30,#252039); border-color: #b6a2cc55; box-shadow: inset 0 1px 9px #edca9e30, inset 0 -1px 10px #8769ae25, 0 12px 35px #0006; padding: 18px 12px; }
+.sidebarTop { position: relative; gap: 5px; }
+.brand { min-height: 152px; padding: 16px 2px 6px; }
+.brand .approvedLogo { max-width: 100%; max-height: 132px; border-radius: 8px; object-fit: contain; }
+.wordmark i { display: block; font-size: 4.4rem; letter-spacing: 0; color: var(--accent-text); line-height: 1.05; margin-bottom: 12px; }
+.wordmark { font-size: 1.65rem; }
+.navDivider { margin: 14px 14px 25px; background: linear-gradient(90deg,transparent,#d2b88b,transparent); }
+.navLink { gap: 15px; color: #eee8e2; min-height: 48px; }
+.navLink svg,.booking svg { color: var(--accent-text); }
+.navLink[aria-current] { background: linear-gradient(115deg,#51413088,#2a2835 55%,#c9975f48); border: 1px solid #d4ae7e8a; border-radius: 14px; box-shadow: inset 0 0 9px #eac99e3d, 0 0 10px #eac99e15; }
+.booking { border-color: #d4ae7e70; background: #21212e92; border-radius: 14px; }
+.collapse { color: var(--accent-text); border: 1px solid #d4ae7e70; border-radius: 50%; width: 30px; height: 30px; }
+.sidebar[data-compact="true"] .brand { min-height: 106px; }
+.sidebar[data-compact="true"] .brand .approvedLogo { width: 46px; max-width: 46px; }
+.main { margin-left: calc(var(--nav-width) + var(--outer-gap) * 2); padding: 0 20px 20px 0; }
+@media (max-width:760px) { .main { margin-left:0; padding:80px 12px 12px; } .sidebar { background-color:#171925; } }

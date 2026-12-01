@@ -13,7 +13,7 @@ npm run typecheck
 npm run build
 ```
 
-Open http://localhost:3000. The project is configured for standard Next.js deployment (including Vercel).
+Open http://localhost:3000. The project uses static Next.js export for Cloudflare Pages: build command `npm run build`, output directory `out`, Node 22.
 
 ## Structure
 
@@ -31,6 +31,10 @@ public/images/         # Drop-in original brand and portfolio assets
 ```
 
 The navigation stays fixed at viewport height with desktop expanded/collapsed modes. It remembers the preference using localStorage. Mobile uses a drawer.
+
+## Approved reference assets
+
+Extract the supplied `eldire-reference-assets.zip` into the repository root, preserving `public/images/`. The source files already reference those exact names. Until uploaded, sample photos and a temporary wordmark are shown. The supplied logo is unchanged except for crop and compression; the original is included in the bundle. The gallery and all design-reference images are illustrative, not the photographer's work.
 
 ## Before publishing
 

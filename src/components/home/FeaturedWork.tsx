@@ -1,25 +1,25 @@
 "use client";
-import { useRef } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { portfolio } from "@/data/photography";
 import styles from "./home.module.css";
 
 export function FeaturedWork() {
-  const gallery = useRef<HTMLDivElement>(null);
-  function move(direction: number) {
-    const element = gallery.current;
-    if (!element) return;
-    element.scrollBy({ left: direction * element.clientWidth * 0.75, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-  }
-  return <section id="portfolio" className="content-section">
-    <SectionHeading eyebrow="02 / Portfolio" title="Through the lens.">
-      <div className="button-row"><button type="button" className="icon-button" aria-label="Previous photographs" onClick={() => move(-1)}><ArrowLeft size={20}/></button><button type="button" className="icon-button" aria-label="Next photographs" onClick={() => move(1)}><ArrowRight size={20}/></button></div>
-    </SectionHeading>
-    <div ref={gallery} className={styles.gallery} tabIndex={0} aria-label="Animal photography preview gallery">
-      {portfolio.map((photo, index) => <figure key={photo.src} className={styles.galleryItem}><Photo photo={photo}/><figcaption><span>Animal collection</span><span>{String(index+1).padStart(2,"0")}</span></figcaption></figure>)}
+  const [active, setActive] = useState(0);
+  const touchStart = useRef<number | null>(null);
+  function go(index: number) { setActive((index + portfolio.length) % portfolio.length); }
+  const visible = Array.from({length:3}, (_,i) => portfolio[(active+i)%portfolio.length]);
+  return <section id="portfolio" className={styles.featured}>
+    <h2 className={styles.featuredTitle}><span/>Featured work<span/></h2>
+    <div className={styles.galleryFrame}>
+      <button type="button" className={styles.galleryArrow} aria-label="Previous photograph" onClick={() => go(active-1)}><ChevronLeft size={20}/></button>
+      <div className={styles.gallery} onTouchStart={e => { touchStart.current=e.touches[0].clientX; }} onTouchEnd={e => { if(touchStart.current===null)return; const dx=e.changedTouches[0].clientX-touchStart.current; if(Math.abs(dx)>45)go(active+(dx<0?1:-1)); touchStart.current=null; }} aria-label="Illustrative photography gallery" aria-live="polite">
+        {visible.map((photo) => <figure key={photo.src} className={styles.galleryItem}><Photo photo={photo}/></figure>)}
+      </div>
+      <button type="button" className={styles.galleryArrow} aria-label="Next photograph" onClick={() => go(active+1)}><ChevronRight size={20}/></button>
     </div>
-    <p className="preview-note">Design preview · Sample imagery, not photographs taken by Eldire.</p>
+    <div className={styles.dots}>{portfolio.map((photo,index) => <button key={photo.src} type="button" aria-label={"Show photograph "+(index+1)} aria-pressed={active===index} onClick={() => go(index)}/>)}</div>
+    <p className="preview-note">Design preview · Illustrative images, not Eldire's own portfolio.</p>
   </section>;
 }
