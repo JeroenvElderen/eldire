@@ -11,17 +11,17 @@ export function ServiceCard({ service }: { service: Service }) {
   const content = <>
     <Photo photo={service.photo} className={styles.photo} />
     <div className={styles.shade} aria-hidden="true" />
-    <span className={styles.status}>{available ? "Available collection" : "Coming soon"}</span>
+    {!available && <span className={styles.status}>Coming soon</span>}
     <div className={styles.content}>
       <Icon className={styles.icon} size={29} strokeWidth={1.4} aria-hidden="true" />
       <h3 className={styles.title}>{service.title}</h3>
       <p className={styles.description}>{service.description}</p>
       <span className={styles.action}>
-        {available ? <>Discover sessions <ArrowRight size={17} aria-hidden="true" /></> : <span className={styles.future}>Future collection</span>}
+        {available ? <>Enquire now <ArrowRight size={17} aria-hidden="true" /></> : <span className={styles.future}>Future collection</span>}
       </span>
     </div>
   </>;
   return available
-    ? <a className={styles.card} data-service={service.id} data-available="true" href="#experience" aria-label="Discover dog and animal photography sessions">{content}</a>
+    ? <a className={styles.card} data-service={service.id} data-available="true" href="#contact" aria-label="Enquire about dog and animal photography">{content}</a>
     : <article className={styles.card} data-service={service.id} data-available="false">{content}</article>;
 }
