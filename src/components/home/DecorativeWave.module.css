@@ -10,4 +10,4 @@
 .wave svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .primary { filter: drop-shadow(0 0 4px #e6c09254) drop-shadow(0 0 10px #967ab944); }
 .secondary { filter: drop-shadow(0 0 5px #967ab933); }
-@media (max-width:760px) { .wave { height: 116px; } }
+@media (max-width:760px) { .wave { display: none; } }

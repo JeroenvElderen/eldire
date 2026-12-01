@@ -164,38 +164,29 @@
   .card[data-available="true"]:hover .photo, .card[data-available="true"]:hover .action svg { transform: none; }
 }
 
-/* The launch collection is the hero of the phone's collection section.
-   Future collections are compact photographic covers, not equal-priority CTAs. */
+/* Equal-height mobile collection panels: identical image and text geometry
+   for all four services. Availability changes the CTA, never the size. */
 @media (max-width:760px) {
-  .grid { grid-template-columns: minmax(0,1fr); gap: 11px; }
-  .card { width: 100%; min-width: 0; border-radius: 15px; }
-  .card[data-available="true"] { min-height: 310px; aspect-ratio: 1 / 1; border-color: #e6c092b8; }
-  .card[data-available="true"] .photo { object-position: center 18% !important; }
-  .card[data-available="true"] .shade {
-    background: linear-gradient(180deg,transparent 20%,#11121f12 38%,#11121f9e 67%,#11121fee 88%,#171722 100%);
+  .grid { grid-template-columns: minmax(0,1fr); grid-auto-rows: clamp(166px,46vw,215px); gap: 11px; }
+  .card { width: 100%; height: 100%; min-width: 0; min-height: 0; aspect-ratio: auto; border-radius: 15px; align-items: center; }
+  .card[data-available="true"] { border-color: #e6c092b8; }
+  .photo {
+    inset: 0 0 0 auto; width: 64%; height: 100%; object-position: center 24% !important;
+    mask-image: linear-gradient(90deg,transparent,#000 43%);
+    -webkit-mask-image: linear-gradient(90deg,transparent,#000 43%);
   }
-  .card[data-available="true"] .content { padding: 19px 20px; gap: 7px; grid-template-rows: 28px auto auto auto; }
-  .card[data-available="true"] .icon { width: 28px; height: 28px; }
-  .card[data-available="true"] .title { font-size: clamp(1.85rem,7.8cqi,2.7rem); }
-  .card[data-available="true"] .description { min-height: 0; font-size: .92rem; }
-  .card[data-available="true"] .action { font-size: .85rem; margin-top: 5px; }
-  .card[data-available="false"] { min-height: 148px; aspect-ratio: auto; align-items: center; }
-  .card[data-available="false"] .photo {
-    inset: 0 0 0 auto; width: 61%; height: 100%; object-position: center 22% !important;
-    mask-image: linear-gradient(90deg,transparent,#000 42%);
-    -webkit-mask-image: linear-gradient(90deg,transparent,#000 42%);
-  }
-  .card[data-available="false"] .shade {
-    background: linear-gradient(90deg,#171722 0%,#171722f5 33%,#17172280 52%,transparent 80%),linear-gradient(0deg,#17172250,transparent 30%);
-  }
-  .card[data-available="false"] .content { width: 65%; padding: 14px 16px; gap: 5px; grid-template-rows: 22px auto auto; }
-  .card[data-available="false"] .icon { width: 22px; height: 22px; }
-  .card[data-available="false"] .title { font-size: clamp(1.32rem,6.6cqi,1.85rem); }
-  .card[data-available="false"] .description { min-height: 0; font-size: .79rem; line-height: 1.4; max-width: 22ch; }
-  .card[data-available="false"] .action { display: none; }
+  .shade { background: linear-gradient(90deg,#171722 0%,#171722f5 30%,#17172280 52%,transparent 84%),linear-gradient(0deg,#17172245,transparent 35%); }
+  .content { width: 68%; padding: 14px 16px; gap: 5px; grid-template-rows: 23px auto minmax(2.8em,auto) 1.4em; }
+  .icon { width: 23px; height: 23px; }
+  .title { font-size: clamp(1.3rem,6.2cqi,1.9rem); line-height: 1.1; }
+  .description { min-height: 2.8em; font-size: .79rem; line-height: 1.4; max-width: 25ch; }
+  .action { font-size: .76rem; margin: 0; min-height: 0; }
+  .card[data-available="false"] .action { visibility: hidden; }
   .status { top: 10px; right: 10px; font-size: .65rem; }
 }
-@media (min-width:500px) and (max-width:760px) {
-  .card[data-available="true"] { aspect-ratio: 1.45; }
-  .card[data-available="false"] { min-height: 168px; }
+@media (max-width:350px) {
+  .grid { grid-auto-rows: 180px; }
+  .content { padding: 12px; }
+  .title { font-size: 1.3rem; }
+  .description { font-size: .75rem; }
 }

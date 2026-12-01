@@ -158,3 +158,17 @@
   .copy { gap: 11px; font-size: .94rem; line-height: 1.65; }
   .details { margin-top: 17px; padding-top: 12px; }
 }
+
+/* Separate portfolio and personal story, rather than stacking two photos. */
+@media (max-width:760px) {
+  .section { margin-top: 26px; padding: 32px 4px 27px; }
+  .section::before {
+    content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+    background: linear-gradient(90deg,transparent,#d7b58d80 50%,transparent);
+  }
+  .editorial { gap: 20px; }
+  .story { grid-row: 1; padding-inline: 4px; }
+  .visual { grid-row: 2; }
+  .imageFrame { aspect-ratio: 1.5; border-radius: 15px; }
+  .imageLabel { font-size: .65rem; }
+}

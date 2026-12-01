@@ -242,3 +242,17 @@
   .mobileHeader :global(.icon-button) { width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #e6c092; }
   .mobileClose { width: 44px; height: 44px; }
 }
+
+/* Keep scrolling content out of the system status-bar area on iOS.
+   The floating glass navigation itself remains unchanged. */
+@media (max-width:760px) {
+  .shell::after {
+    content: "";
+    position: fixed;
+    z-index: 31;
+    inset: 0 0 auto;
+    height: calc(env(safe-area-inset-top,0px) + 8px);
+    background: #0e111c;
+    pointer-events: none;
+  }
+}
