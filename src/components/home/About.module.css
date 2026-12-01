@@ -145,3 +145,16 @@
   .link { min-height: 44px; }
 }
 @media (prefers-reduced-motion:reduce) { .link svg { transition:none; } .link:hover svg { transform:none; } }
+
+@media (max-width:760px) {
+  .section { padding: 52px 4px 27px; }
+  .editorial { gap: 23px; }
+  .imageFrame { aspect-ratio: 1.32; border-radius: 17px 42px 17px 17px; }
+  .imageLabel { bottom: 14px; left: 14px; font-size: .66rem; }
+  .story { padding-inline: 4px; }
+  .kicker { margin-bottom: 12px; }
+  .story h2 { font-size: clamp(2.15rem,8.5vw,3.3rem); margin-bottom: 17px; }
+  .story h2 em { font-size: .65em; margin-top: 7px; }
+  .copy { gap: 11px; font-size: .94rem; line-height: 1.65; }
+  .details { margin-top: 17px; padding-top: 12px; }
+}
