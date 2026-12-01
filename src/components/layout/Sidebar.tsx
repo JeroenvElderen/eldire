@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Home, Camera, Images, UserRound, Mail, CalendarDays, PanelLeftClose, PanelLeftOpen, Instagram, Facebook, MapPin, X } from "lucide-react";
+import { Home, Camera, Images, UserRound, Mail, CalendarDays, ChevronLeft, ChevronRight, Instagram, Facebook, MapPin, X } from "lucide-react";
 import { navigation, site } from "@/config/site";
 import { Brand } from "./Brand";
 import styles from "./layout.module.css";
@@ -23,12 +23,13 @@ export function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolea
     });
     return () => { observer.disconnect(); window.removeEventListener("hashchange", sync); };
   }, []);
-  const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
+  const ToggleIcon = collapsed ? ChevronRight : ChevronLeft;
 
   return <aside id="site-sidebar" className={styles.sidebar} data-compact={collapsed}>
+    <button type="button" className={styles.collapse} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} onClick={onToggle}><ToggleIcon size={18} /></button>
+    <div className={styles.sidebarContent}>
     <div className={styles.sidebarTop}>
       <Brand compact={collapsed} />
-      <button type="button" className={styles.collapse} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} onClick={onToggle}><ToggleIcon size={19} /></button>
       <button type="button" className={styles.mobileClose} aria-label="Close navigation" onClick={onNavigate}><X size={22} /></button>
     </div>
     <div className={styles.navDivider}/>
@@ -47,6 +48,7 @@ export function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolea
         {site.facebook && <a href={site.facebook} aria-label="Facebook"><Facebook size={18}/></a>}
       </div>}
       <p className={styles.location}><MapPin size={15}/><span className={styles.navText}>{site.location}</span></p>
+    </div>
     </div>
   </aside>;
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu } from "lucide-react";
+import { site } from "@/config/site";
 import { Sidebar } from "./Sidebar";
 import styles from "./layout.module.css";
 
@@ -30,7 +31,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return <div className={styles.shell} data-collapsed={collapsed} data-mobile-open={mobileOpen}>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className={styles.mobileHeader}>
-      <a href="#home" className={styles.mobileWordmark}>ELDIRE <span>PHOTOGRAPHY</span></a>
+      <a href="#home" className={styles.mobileWordmark} aria-label="Eldire Photography home">{site.logo ? <img src={site.logo} alt="Eldire Photography"/> : "Eldire Photography"}</a>
       <button type="button" className="icon-button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="site-sidebar" onClick={() => setMobileOpen(!mobileOpen)}><Menu size={23} /></button>
     </header>
     {mobileOpen && <button className={styles.backdrop} type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
