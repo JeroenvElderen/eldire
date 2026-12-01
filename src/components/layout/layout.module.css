@@ -166,3 +166,37 @@
   .navLink, .booking { min-height: 48px; font-size: .95rem; }
   .sidebarBottom { padding-top: 20px; }
 }
+
+/* Desktop-only glass lighting: use the existing sharp scenic artwork,
+   preserving the official SVG and mobile drawer design. */
+@media (min-width: 761px) {
+  .shell::before {
+    background:
+      radial-gradient(ellipse at 86% 78%,rgba(105,66,143,.22),transparent 46%),
+      radial-gradient(ellipse at 12% 4%,rgba(45,62,107,.13),transparent 40%),
+      linear-gradient(180deg,rgba(9,11,19,.78),rgba(10,12,20,.89) 48%,rgba(10,12,20,.84)),
+      url('/images/page-background-4k.webp') center bottom / cover no-repeat,
+      #0e111c;
+  }
+  .sidebar {
+    border-color: #c3b0d281;
+    box-shadow: inset 0 1px 5px #f1d0a47a,inset 0 -1px 8px #a28bc245,0 10px 32px #0007,0 0 18px #8f6fa31c;
+  }
+  .sidebar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 9% at 91% 0%,#f0c18c40,transparent 100%);
+    box-shadow: inset -1px 0 4px #ecc79d2b;
+  }
+  .navLink[aria-current] {
+    background: linear-gradient(115deg,#51413080,#25232edb 57%,#c9975f62);
+    border-color: #e0b98eb5;
+    box-shadow: inset 0 0 13px #f2cd9460,0 0 13px #d9b47f29;
+  }
+  .collapse { border-color: #e2bc8c; box-shadow: 0 2px 10px #0007,0 0 9px #e2bc8c24; }
+  .navDivider { box-shadow: 0 0 7px #d2b88b23; }
+  .booking { background: linear-gradient(110deg,#25232f9e,#3e3144a6); border-color: #d4ae7e9c; }
+}

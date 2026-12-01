@@ -3,7 +3,7 @@ export type Service = { id: string; title: string; description: string; status: 
 
 // Reference-design images are temporary illustrations. Replace them with
 // authorised original photographs before launch. The hero is bundled locally;
-// remote previews remain fallbacks for service and gallery imagery.
+// all service and gallery preview images are now bundled locally.
 function photo(file: string, id: string, alt: string, width = 900, position = "center"): Photo {
   return { src: "/images/" + file + ".webp", fallback: "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=" + width + "&q=82", alt, position };
 }
