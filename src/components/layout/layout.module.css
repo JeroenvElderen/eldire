@@ -48,7 +48,7 @@
 }
 
 .shell { background: radial-gradient(ellipse at 95% 0%, #65436b24, transparent 30%), radial-gradient(ellipse at 82% 75%, #67488c26, transparent 42%), #0e111c; }
-.sidebar { background: linear-gradient(180deg,#141823 0%,#10141fe8 47%,#14182655 72%,#151623e8 100%), url('/images/sidebar.webp') center bottom 42px/100% auto no-repeat, linear-gradient(150deg,#151b30,#252039); border-color: #b6a2cc55; box-shadow: inset 0 1px 9px #edca9e30, inset 0 -1px 10px #8769ae25, 0 12px 35px #0006; padding: 18px 12px; }
+.sidebar { background: linear-gradient(180deg,#141823 0%,#10141fe8 47%,#14182655 72%,#151623e8 100%), url('/images/sidebar.webp') center bottom 0/100% auto no-repeat, linear-gradient(150deg,#151b30,#252039); border-color: #b6a2cc55; box-shadow: inset 0 1px 9px #edca9e30, inset 0 -1px 10px #8769ae25, 0 12px 35px #0006; padding: 18px 12px; }
 .sidebarTop { position: relative; gap: 5px; }
 .brand { min-height: 152px; padding: 16px 2px 6px; }
 .brand .approvedLogo { max-width: 100%; max-height: 132px; border-radius: 8px; object-fit: contain; }
@@ -64,3 +64,21 @@
 .sidebar[data-compact="true"] .brand .approvedLogo { width: 46px; max-width: 46px; }
 .main { margin-left: calc(var(--nav-width) + var(--outer-gap) * 2); padding: 0 20px 20px 0; }
 @media (max-width:760px) { .main { margin-left:0; padding:80px 12px 12px; } .sidebar { background-color:#171925; } }
+
+/* Reference photography: the same mountain crop carries through the sidebar
+   and the subtle atmospheric page background. Keep navigation legible. */
+.shell {
+  background:
+    linear-gradient(180deg,#0e111c 0%,#0e111c 40%,#0e111cf2 74%,#0e111cdd 100%),
+    url('/images/sidebar.webp') center bottom / cover no-repeat,
+    #0e111c;
+}
+.sidebar {
+  background:
+    linear-gradient(180deg,#141823 0%,#10141ff2 33%,#141826b3 52%,#14182608 72%,#151623e6 100%),
+    url('/images/sidebar.webp') center bottom / 100% auto no-repeat,
+    linear-gradient(150deg,#151b30,#252039);
+}
+.sidebar[data-compact="true"] {
+  background-size: auto, auto 40%, auto;
+}
