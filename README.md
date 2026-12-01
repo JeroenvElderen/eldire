@@ -1,1 +1,44 @@
-# eldire
+# Eldire Photography
+
+A component-based Next.js App Router homepage for Eldire Photography in Wicklow, Ireland.
+
+## Getting started
+
+Requires Node.js 20.9+.
+
+```bash
+npm install
+npm run dev
+npm run typecheck
+npm run build
+```
+
+Open http://localhost:3000. The project is configured for standard Next.js deployment (including Vercel).
+
+## Structure
+
+```
+src/
+  app/                 # Root layout, homepage composition and global CSS
+  components/
+    layout/            # Responsive shell, brand and collapsible fixed sidebar
+    home/              # Hero, collections, service cards, gallery, about, contact
+    ui/                # Shared photo and section heading primitives
+  config/site.ts       # Brand assets, contact details, navigation
+  data/photography.ts  # Typed service availability and photo collections
+  styles/tokens.css    # Central brand colour, spacing and typography tokens
+public/images/         # Drop-in original brand and portfolio assets
+```
+
+The navigation stays fixed at viewport height with desktop expanded/collapsed modes. It remembers the preference using localStorage. Mobile uses a drawer.
+
+## Before publishing
+
+- Copy the original approved PNG logo into public/images and set logo in src/config/site.ts. Set compactLogo if a separate approved mark exists. Until then the site uses a temporary text wordmark.
+- Replace all remote Unsplash preview URLs in src/data/photography.ts with original, authorised local photos. These are sample photos, not Eldire's portfolio. Remote image availability is not guaranteed.
+- Confirm the colour tokens against the original brand guidelines. The current tokens use the previously proposed sapphire, amethyst, midnight, ivory and champagne palette.
+- Supply actual contact/social details in src/config/site.ts. The booking CTA currently takes visitors to an informational contact section; no booking system or submissions are implemented.
+- Dogs & Animals is the launch category. Portraits, Weddings and Events are visible as coming soon. Change the typed service status when ready.
+- Typography uses system fallbacks until licensed font files are supplied. No third-party font requests at build time.
+
+No environment variables are required for the initial homepage.

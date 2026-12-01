@@ -1,0 +1,40 @@
+"use client";
+import { useEffect, useState, type ReactNode } from "react";
+import { Menu } from "lucide-react";
+import { Sidebar } from "./Sidebar";
+import styles from "./layout.module.css";
+
+const storageKey = "eldire-sidebar-collapsed";
+
+export function SiteShell({ children }: { children: ReactNode }) {
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    try { setCollapsed(localStorage.getItem(storageKey) === "true"); } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
+  function toggle() {
+    const next = !collapsed;
+    setCollapsed(next);
+    try { localStorage.setItem(storageKey, String(next)); } catch {}
+  }
+
+  return <div className={styles.shell} data-collapsed={collapsed} data-mobile-open={mobileOpen}>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className={styles.mobileHeader}>
+      <a href="#home" className={styles.mobileWordmark}>ELDIRE <span>PHOTOGRAPHY</span></a>
+      <button type="button" className="icon-button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="site-sidebar" onClick={() => setMobileOpen(!mobileOpen)}><Menu size={23} /></button>
+    </header>
+    {mobileOpen && <button className={styles.backdrop} type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
+    <Sidebar collapsed={collapsed && !mobileOpen} onToggle={toggle} onNavigate={() => setMobileOpen(false)} />
+    <main id="main" className={styles.main}>{children}</main>
+  </div>;
+}
