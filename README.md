@@ -51,11 +51,11 @@ Cloudflare Pages automatic deployments use the `main` branch.
 
 ## High-resolution background assets
 
-Place the four WebP files from the high-resolution background asset pack in `public/images/`:
+The following WebP files are bundled in `public/images/`:
 
 - `page-background-4k.webp` (3840 × 2160)
 - `sidebar-background-4k.webp` (2160 × 3840)
-- `page-background-mobile.webp` (1920 × 1080; optional landscape asset)
-- `sidebar-background-mobile.webp` (1080 × 1920; used for the phone layout and mobile drawer)
+- `page-background-mobile.webp` (1920 × 1080; mobile page background)
+- `sidebar-background-mobile.webp` (1080 × 1920; mobile navigation drawer)
 
-These are upscaled from the approved generated background images, not native 4K photographs. Until the new assets are uploaded, the original mountain crop remains as a CSS fallback. Decorative backgrounds are separate from portfolio photography.
+These are upscaled from the approved generated background images, not native 4K photographs. The desktop and mobile layouts use separate correctly proportioned files without the old low-resolution fallback. The bundled hero uses the larger approved design crop (450 × 465); it is not a native high-resolution photograph. Decorative backgrounds are separate from portfolio photography.

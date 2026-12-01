@@ -12,9 +12,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(180deg,rgba(10,13,24,.46),rgba(14,17,28,.76) 48%,rgba(14,17,28,.58)),
+    linear-gradient(180deg,rgba(9,11,19,.78),rgba(10,12,20,.89) 48%,rgba(10,12,20,.92)),
     url('/images/page-background-4k.webp') center bottom / cover no-repeat,
-    url('/images/sidebar.webp') center bottom / cover no-repeat,
     #0e111c;
 }
 .shell[data-collapsed="true"] { --nav-width: var(--sidebar-compact); }
@@ -28,7 +27,8 @@
   border: 1px solid #b6a2cc55;
   border-radius: var(--panel-radius);
   background: linear-gradient(155deg,#171b2aef,#161725e8 50%,#201d31e8);
-  backdrop-filter: blur(24px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
   box-shadow: inset 0 1px 9px #edca9e30, inset 0 -1px 10px #8769ae25, 0 12px 35px #0006;
   transition: width .28s ease, transform .28s ease;
 }
@@ -39,9 +39,8 @@
   inset: 0;
   border-radius: inherit;
   background:
-    linear-gradient(180deg,rgba(13,16,29,.28) 0%,rgba(15,18,31,.36) 48%,rgba(15,18,31,.03) 76%,rgba(15,18,31,.15) 100%),
-    url('/images/sidebar-background-4k.webp') 36% bottom / cover no-repeat,
-    url('/images/sidebar.webp') center bottom / cover no-repeat;
+    linear-gradient(180deg,rgba(12,15,27,.42) 0%,rgba(12,15,27,.32) 45%,rgba(12,15,27,.05) 72%,rgba(12,15,27,.24) 100%),
+    url('/images/sidebar-background-4k.webp') 30% bottom / cover no-repeat;
   overflow: hidden;
   pointer-events: none;
 }
@@ -127,9 +126,8 @@
   .shell { --outer-gap: 12px; }
   .shell::before {
     background:
-      linear-gradient(180deg,rgba(10,13,24,.48),rgba(14,17,28,.80) 48%,rgba(14,17,28,.62)),
-      url('/images/sidebar-background-mobile.webp') center bottom / cover no-repeat,
-      url('/images/sidebar.webp') center bottom / cover no-repeat,
+      linear-gradient(180deg,rgba(9,11,19,.80),rgba(10,12,20,.89) 48%,rgba(10,12,20,.90)),
+      url('/images/page-background-mobile.webp') center bottom / cover no-repeat,
       #0e111c;
   }
   .main {
@@ -151,21 +149,20 @@
   .sidebar {
     top: calc(env(safe-area-inset-top,0px) + 10px);
     left: max(12px,env(safe-area-inset-left,0px));
-    width: min(300px, calc(100vw - 40px));
+    width: min(320px, calc(100vw - 32px));
     height: calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px);
   }
   .sidebar::before {
     background:
-      linear-gradient(180deg,rgba(13,16,29,.35),rgba(15,18,31,.16) 65%,rgba(15,18,31,.35)),
-      url('/images/sidebar-background-mobile.webp') 36% bottom / cover no-repeat,
-      url('/images/sidebar.webp') center bottom / cover no-repeat;
+      linear-gradient(180deg,rgba(12,15,27,.42) 0%,rgba(12,15,27,.30) 45%,rgba(12,15,27,.05) 72%,rgba(12,15,27,.24) 100%),
+      url('/images/sidebar-background-mobile.webp') 30% bottom / cover no-repeat;
   }
-  .sidebarContent { padding: 14px; }
+  .sidebarContent { padding: 16px; }
   .sidebarTop { gap: 8px; }
   .brand { min-height: 100px; }
   .brand .approvedLogo { max-width: 168px; max-height: 106px; }
   .mobileClose { position: absolute; top: 0; right: 0; width: 36px; height: 36px; }
   .navDivider { margin-block: 12px; }
-  .navLink, .booking { min-height: 48px; }
+  .navLink, .booking { min-height: 48px; font-size: .95rem; }
   .sidebarBottom { padding-top: 20px; }
 }

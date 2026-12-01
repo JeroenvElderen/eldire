@@ -1,9 +1,9 @@
 export type Photo = { src: string; alt: string; position?: string; fallback?: string };
 export type Service = { id: string; title: string; description: string; status: "available" | "soon"; photo: Photo };
 
-// Design-reference crops are temporary illustrations. Replace with authorised
-// original photographs before public launch. Remote previews are fallbacks
-// until the local asset pack is uploaded.
+// Reference-design images are temporary illustrations. Replace them with
+// authorised original photographs before launch. The hero is bundled locally;
+// remote previews remain fallbacks for service and gallery imagery.
 function photo(file: string, id: string, alt: string, width = 900, position = "center"): Photo {
   return { src: "/images/" + file + ".webp", fallback: "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=" + width + "&q=82", alt, position };
 }
