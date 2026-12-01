@@ -109,16 +109,14 @@
   .backdrop { display:block; position:fixed; inset:0; background:#070811a8; border:0; z-index:29; }
 }
 
-/* The official artwork has dark lettering; a soft lavender glass backing
-   provides contrast without changing any of the vector artwork. */
+/* Transparent dark-background logo artwork; no backing plate. */
 .brand .approvedLogo, .mobileWordmark img {
-  background: linear-gradient(145deg, #e1dce9, #bdb8cd);
-  padding: 8px;
-  border: 1px solid #e8dfef66;
-  border-radius: 12px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }
-.sidebar[data-compact="true"] .brand .approvedLogo { padding: 4px; border-radius: 9px; }
-.mobileWordmark img { padding: 3px 6px; border-radius: 7px; }
 
 /* Phone layouts account for safe-area insets, dynamic browser chrome and
    the actual viewport width; the desktop glass panel remains unchanged. */
@@ -191,19 +189,6 @@
     background: radial-gradient(ellipse 85% 8% at 90% 0%,#f0c18c80,transparent 100%),radial-gradient(ellipse 75% 10% at 40% 100%,#9870bd28,transparent 100%);
     box-shadow: inset -1px 0 4px #ecc79d40;
   }
-  /* The unmodified dark-ink SVG still needs a light surface. Use a
-     feathered, edge-free glass highlight instead of a solid logo tile. */
-  .brand .approvedLogo {
-    background: radial-gradient(ellipse at center,#e4dfec 12%,#d2cadf 54%,#b4a8ca75 77%,transparent 100%);
-    border: 0;
-    border-radius: 22px;
-    padding: 10px;
-    box-shadow: none;
-  }
-  .sidebar[data-compact="true"] .brand .approvedLogo {
-    padding: 5px;
-    border-radius: 12px;
-  }
   .navLink[aria-current] {
     background: linear-gradient(115deg,#51413080,#25232edb 57%,#c9975f62);
     border-color: #e0b98eb5;
@@ -212,4 +197,26 @@
   .collapse { border-color: #e2bc8c; box-shadow: 0 2px 10px #0007,0 0 9px #e2bc8c24; }
   .navDivider { box-shadow: 0 0 7px #d2b88b23; }
   .booking { background: linear-gradient(110deg,#25232f9e,#3e3144a6); border-color: #d4ae7e9c; }
+}
+
+/* Brand artwork stays transparent in every navigation state. */
+.brand .approvedLogo {
+  width: 100%;
+  max-width: 180px;
+  max-height: 130px;
+  height: auto;
+  object-fit: contain;
+}
+.sidebar[data-compact="true"] .brand .approvedLogo {
+  width: 48px;
+  max-width: 48px;
+  padding: 0;
+  border-radius: 0;
+}
+@media (max-width:760px) {
+  .brand .approvedLogo { max-width: 168px; max-height: 106px; }
+  .mobileWordmark img { height: 44px; width: auto; max-width: 155px; padding: 0; }
+}
+@media (max-height:700px) and (min-width:761px) {
+  .brand .approvedLogo { max-height: 96px; }
 }
