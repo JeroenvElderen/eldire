@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Home, Camera, Images, UserRound, Mail, CalendarDays, ChevronLeft, ChevronRight, Instagram, Facebook, MapPin, X } from "lucide-react";
+import { Home, Camera, UserRound, Mail, CalendarDays, ChevronLeft, ChevronRight, Instagram, Facebook, MapPin, X } from "lucide-react";
 import { navigation, site } from "@/config/site";
 import { Brand } from "./Brand";
 import styles from "./layout.module.css";
 
-const icons = { home: Home, camera: Camera, images: Images, user: UserRound, mail: Mail };
+const icons = { home: Home, camera: Camera, user: UserRound, mail: Mail };
 
 export function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onToggle: () => void; onNavigate: () => void }) {
   const [active, setActive] = useState("#home");

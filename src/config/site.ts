@@ -14,7 +14,6 @@ export const site = {
 export const navigation = [
   { label: "Home", href: "#home", icon: "home" },
   { label: "Photography", href: "#photography", icon: "camera" },
-  { label: "Portfolio", href: "#portfolio", icon: "images" },
   { label: "About", href: "#about", icon: "user" },
   { label: "Contact", href: "#contact", icon: "mail" },
 ] as const;

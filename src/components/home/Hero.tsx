@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, Images } from "lucide-react";
+import { ArrowRight, CalendarDays, Camera } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { heroPhoto } from "@/data/photography";
 import styles from "./home.module.css";
@@ -13,7 +13,7 @@ export function Hero() {
       <p className={styles.heroCopy}>Timeless photography inspired by genuine emotion, connection and individuality.</p>
       <div className="button-row">
         <a className="button button-primary" href="#contact"><CalendarDays size={18}/> Book a Session <ArrowRight size={17}/></a>
-        <a className="button button-glass" href="#portfolio"><Images size={17}/> Explore My Work</a>
+        <a className="button button-glass" href="#photography"><Camera size={17}/> Explore Photography</a>
       </div>
     </div>
   </section>;

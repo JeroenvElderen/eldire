@@ -1,12 +1,10 @@
 import { ArrowRight, MapPin, PawPrint } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { portfolio } from "@/data/photography";
-import { DecorativeWave } from "./DecorativeWave";
 import styles from "./About.module.css";
 
 export function About() {
   return <section id="about" className={styles.section} aria-labelledby="about-title">
-    <DecorativeWave />
     <div className={styles.editorial}>
       <figure className={styles.visual}>
         <div className={styles.imageFrame}>
