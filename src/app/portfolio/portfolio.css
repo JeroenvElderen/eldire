@@ -87,6 +87,7 @@
 }
 .pf-tile:hover,.pf-tile:focus-visible { border-color:#f0c797; box-shadow:0 0 20px #daa66b33; z-index:1; }
 .pf-tile:hover img { transform:skewX(7deg) translateX(-6.9%) scale(1.045); }
+@media (min-width:761px) {
 .pf-gallery:has(.pf-tile:nth-child(5)) .pf-tile:first-child { grid-row:span 2; }
 .pf-gallery:has(.pf-tile:nth-child(2):last-child) .pf-tile { grid-column:span 6; }
 .pf-gallery:has(.pf-tile:only-child) .pf-tile { grid-column:span 8; grid-row:span 2; }
@@ -95,6 +96,7 @@
 .pf-gallery:has(.pf-tile:nth-child(6):last-child) .pf-tile:nth-child(n+5) { grid-column:span 6; }
 .pf-gallery:has(.pf-tile:nth-child(7):last-child) .pf-tile:nth-child(n+6) { grid-column:span 6; }
 .pf-gallery:has(.pf-tile:nth-child(9):last-child) .pf-tile:nth-child(n+8) { grid-column:span 6; }
+}
 .pf-more { display:flex; justify-content:center; margin:28px 0 10px; }
 .pf-more-mobile { display:none; }
 .pf-more .ir-btn { min-width:195px; }
