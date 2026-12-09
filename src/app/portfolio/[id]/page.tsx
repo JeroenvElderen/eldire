@@ -43,7 +43,6 @@ export default async function Photo({params}:PageProps) {
       <PhotoViewer id={id}/>
       <div className="pd-story">
         <p>{photo.description}</p>
-        <PreviewNote/>
       </div>
     </div>
 
@@ -67,5 +66,6 @@ export default async function Photo({params}:PageProps) {
       </div>
       <Link href="/#contact" className="ir-btn">Book a Session <ArrowRight size={16}/></Link>
     </section>
+    <div className="pd-credit"><PreviewNote/></div>
   </article>;
 }

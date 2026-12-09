@@ -1,5 +1,5 @@
 export const photos=[
-{id:"golden-hour",title:"Golden Hour Companion",category:"Animals",src:"/images/hero.webp",description:"A quiet moment exploring character and connection."},
+{id:"golden-hour",title:"Golden Hour Companion",category:"Animals",src:"/images/hero.webp",description:"A quiet moment at sunset, capturing the loyalty, presence, and character that make dogs such remarkable companions."},
 {id:"in-motion",title:"In Motion",category:"Animals",src:"/images/gallery-dog.webp",description:"Energy, movement and the joy of the outdoors."},
 {id:"portrait-study",title:"Portrait Study",category:"Portraits",src:"/images/gallery-portrait.webp",description:"An exploration of expression and light."},
 {id:"together",title:"Together",category:"Weddings & Events",src:"/images/gallery-wedding.webp",description:"A study of connection and shared moments."},

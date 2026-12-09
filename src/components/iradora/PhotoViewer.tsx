@@ -36,7 +36,6 @@ export default function PhotoViewer({id}:{id:string}) {
   if (!photo) return null;
   return <div className="pd-visual">
     <div className="pd-viewer">
-      <div className="pd-image-ambient" style={{backgroundImage:"url("+photo.src+")"}} aria-hidden="true"/>
       <img className="pd-main-image" src={photo.src} alt={photo.title+" (illustrative preview)"} fetchPriority="high"/>
       {photos.length>1 && <>
         <Link className="pd-arrow pd-previous" href={"/portfolio/"+previous.id} aria-label="Previous photograph"><ChevronLeft size={23}/></Link>
