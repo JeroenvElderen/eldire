@@ -54,8 +54,8 @@ export default async function ServiceDetail({params}:PageProps) {
         <h1 id="sd-title">{titleWords.join(" ")}{titleEnd&&<><br/><em>{titleEnd}</em></>}</h1>
         <p className="sd-lede">{service.description}</p>
         <div className="sd-actions">
-          <Link className="ir-btn sd-primary" href="/#contact">Book a Session <ArrowRight size={17}/></Link>
-          <Link className="ir-btn outline sd-contact" href="/#contact">Get in Touch</Link>
+          <Link className="ir-btn sd-primary" href="/booking">Book a Session <ArrowRight size={17}/></Link>
+          <Link className="ir-btn outline sd-contact" href="/contact">Get in Touch</Link>
         </div>
       </div>
     </section>
@@ -90,7 +90,7 @@ export default async function ServiceDetail({params}:PageProps) {
             <span className="sd-price">To be confirmed</span>
           </div>)}
         </div>
-        <Link href="/#contact" className="ir-btn sd-primary sd-price-button">Book a Session <ArrowRight size={17}/></Link>
+        <Link href="/booking" className="ir-btn sd-primary sd-price-button">Book a Session <ArrowRight size={17}/></Link>
       </section>
 
       <section className="sd-booking" aria-labelledby="sd-booking-title">
@@ -98,7 +98,7 @@ export default async function ServiceDetail({params}:PageProps) {
           <p className="sd-kicker">Ready to capture something special?</p>
           <h2 id="sd-booking-title">Let's create lasting memories together.</h2>
         </div>
-        <Link href="/#contact" className="ir-btn sd-primary">Book a Session <ArrowRight size={17}/></Link>
+        <Link href="/booking" className="ir-btn sd-primary">Book a Session <ArrowRight size={17}/></Link>
       </section>
       <div className="sd-note"><PreviewNote/><p>{service.available?"Enquiries opening soon.":"This photography discipline is planned for a future launch."} Session packages, locations and prices are provisional.</p></div>
     </div>

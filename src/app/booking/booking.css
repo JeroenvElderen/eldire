@@ -1,0 +1,128 @@
+/* Iradora booking — approved desktop and mobile art direction. */
+.ir-booking-page{--bk-gold:#ffc787;--bk-ivory:#f6eee7;--bk-line:#d8aa7b70;--bk-gutter:clamp(20px,3.8vw,60px);position:relative;isolation:isolate;max-width:1920px;margin:auto;background:#100c15;color:var(--bk-ivory);min-width:0;padding-bottom:15px}
+.iradora:has(.ir-booking-page){background:#100c15}
+.iradora:has(.ir-booking-page) .ir-header{background:#100c15;border-bottom:0;padding-block:15px}
+.iradora:has(.ir-booking-page) .ir-brand svg{color:var(--gold)}
+.bk-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(230px,21vw,350px);display:flex;align-items:center;padding:25px max(var(--bk-gutter),6.4%) 32px}
+.bk-art{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#100c15fc,#100c15b5 33%,#100c1522 70%),linear-gradient(0deg,#100c15aa,transparent 28%),url('/images/page-background-4k.webp') center 53%/cover}
+.bk-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 2% 5%,#8d32825c,transparent 42%),radial-gradient(ellipse at 65% 0%,#8c387439,transparent 40%)}
+.bk-copy{width:min(60%,740px)}
+.bk-kicker{display:flex;align-items:center;gap:12px;font:500 .72rem/1.5 Arial,sans-serif;letter-spacing:.27em;text-transform:uppercase;margin-bottom:10px}
+.bk-kicker::after,.bk-heading::after{content:"";height:1px;flex:0 1 32%;min-width:18px;background:linear-gradient(90deg,var(--bk-gold),transparent)}
+.iradora .bk-copy h1{font:400 clamp(2.6rem,4.4vw,5.4rem)/1 Georgia,serif;letter-spacing:-.043em;margin-bottom:13px}
+.bk-copy h1 em{color:var(--bk-gold)}
+.bk-intro{font:400 clamp(1.02rem,1.35vw,1.3rem)/1.35 Georgia,serif;max-width:65ch}
+.bk-content{position:relative;z-index:1;margin-top:-10px;padding:0 var(--bk-gutter);background:radial-gradient(ellipse at 0% 60%,#6f237044,transparent 42%)}
+.bk-shell{border:1px solid #e6a18fb0;border-radius:22px;padding:12px 15px 15px;background:radial-gradient(ellipse at 12% 0%,#76358068,transparent 36%),radial-gradient(ellipse at 100% 100%,#64226566,transparent 45%),#170f1d;box-shadow:inset 0 1px 5px #f1a6d530}
+.bk-progress{list-style:none;padding:0 8px 13px;margin:0 0 12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #d5ad824a}
+.bk-progress li{position:relative;text-align:center;min-width:0}
+.bk-progress li:not(:last-child)::after{content:"";position:absolute;top:21px;left:calc(50% + 28px);width:calc(100% - 56px);height:1px;background:linear-gradient(90deg,#d5ad82,#d5ad8270)}
+.bk-progress button{display:flex;flex-direction:column;align-items:center;width:100%;border:0;background:none;color:var(--bk-ivory);padding:0 3px;cursor:pointer}
+.bk-progress button:disabled{cursor:default}
+.bk-step-icon{display:grid;place-items:center;width:43px;height:43px;border:1px solid var(--bk-gold);border-radius:50%;background:#130d18;margin-bottom:7px}
+.bk-progress .current .bk-step-icon{color:white;border-color:#ffc1f1;background:#68235e;box-shadow:0 0 12px #ec70c8,inset 0 0 10px #ed7fd66c}
+.bk-progress .done .bk-step-icon{background:var(--bk-gold);color:#211307}
+.bk-step-label{font:400 clamp(1rem,1.45vw,1.45rem)/1.2 Georgia,serif}
+.bk-step-mobile{display:none}
+.bk-progress small{font:400 .8rem/1.3 Georgia,serif;margin-top:3px}
+.bk-columns{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:13px}
+.bk-stage,.bk-summary{min-width:0;padding:16px clamp(14px,1.7vw,26px) 20px;border:1px solid #d5ad8240;border-radius:19px;background:linear-gradient(140deg,#2c1a31,#120d17 67%)}
+.bk-summary{background:radial-gradient(ellipse at 105% 105%,#9d3b8b65,transparent 43%),linear-gradient(135deg,#2b1831,#130d18 65%);display:flex;flex-direction:column}
+.iradora .bk-heading{display:flex;align-items:center;gap:15px;font:italic 400 clamp(1.65rem,2.4vw,3rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0 0 18px;outline:none}
+.bk-mobile-heading{display:none}
+.bk-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.bk-service{position:relative;isolation:isolate;text-align:left;overflow:hidden;border:1px solid var(--bk-line);border-radius:16px;aspect-ratio:1.9;min-height:145px;background:#1c121f;color:var(--bk-ivory);padding:0;min-width:0}
+.bk-service img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.bk-service-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#110b16f5,#110b1688 40%,transparent 80%),linear-gradient(90deg,#110b1660,transparent 70%)}
+.bk-service.selected,.bk-package.selected{border-color:#ffd4a2;box-shadow:0 0 0 1px #ffc58b,0 0 12px #ff9a726b,inset 0 0 10px #f29bb23b}
+.bk-service-copy{position:absolute;inset:auto 12px 13px 15px;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.bk-service-copy svg,.bk-package>svg{color:var(--bk-gold);flex-shrink:0}
+.bk-service-copy strong,.bk-package strong{display:block;font:400 clamp(1.2rem,1.65vw,1.85rem)/1.1 Georgia,serif}
+.bk-service-copy small{display:block;font:400 clamp(.79rem,1.05vw,1rem)/1.25 Georgia,serif;max-width:25ch;margin-top:3px}
+.bk-radio{position:absolute;right:12px;top:11px;width:28px;height:28px;border:1.5px solid #fff1e0;border-radius:50%;display:grid;place-items:center;background:#100c1540}
+.selected .bk-radio{background:var(--bk-gold);color:#211307;border-color:var(--bk-gold)}
+.bk-summary-service{display:flex;align-items:center;gap:12px;padding:4px 0 14px;border-bottom:1px solid #d5ad8255}
+.bk-summary-service img{width:clamp(70px,8vw,120px);aspect-ratio:1.6;object-fit:cover;border:1px solid var(--bk-line);border-radius:10px}
+.bk-summary-service strong{font:400 clamp(1.05rem,1.6vw,1.65rem)/1.2 Georgia,serif}
+.bk-summary dl{margin:12px 0;padding:0}
+.bk-summary dl>div{display:grid;grid-template-columns:25px auto minmax(0,1fr);gap:10px;align-items:center;min-height:38px;font:400 1rem/1.3 Georgia,serif}
+.bk-summary dl svg{color:var(--bk-gold)}
+.bk-summary dd{margin:0;overflow-wrap:anywhere}
+.bk-total{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #d5ad8255;padding:17px 0;margin-top:auto;font:400 1.45rem/1.2 Georgia,serif}
+.bk-total strong{font-size:.95rem;font-weight:400;text-align:right}
+.ir-booking-page .bk-primary{width:100%;min-height:48px;color:#211307;background:linear-gradient(180deg,#ffdab5,#f2a262);border-color:#ffc58c;font-weight:600;white-space:normal;text-align:center}
+.bk-primary:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.bk-mobile-action{display:none}
+.bk-package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bk-package{position:relative;display:flex;flex-direction:column;gap:12px;align-items:flex-start;text-align:left;padding:22px 15px;min-height:190px;background:linear-gradient(150deg,#35213c,#17101d);color:var(--bk-ivory);border:1px solid var(--bk-line);border-radius:15px}
+.bk-package small{font-size:.86rem;line-height:1.5}
+.bk-package-price{color:var(--bk-gold);font-size:.78rem;margin-top:auto}
+.bk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.bk-fields label{display:grid;gap:7px;font-size:.86rem;color:#efe1d9;min-width:0}
+.bk-wide,.bk-help{grid-column:1/-1}
+.bk-fields input,.bk-fields textarea{min-width:0;width:100%;padding:12px;border:1px solid var(--bk-line);background:#100c15a8;color:var(--bk-ivory);border-radius:10px;font:inherit;font-size:16px;color-scheme:dark}
+.bk-fields textarea{resize:vertical}
+.bk-help{color:#d5c6cf;font-size:.83rem;line-height:1.55;margin-bottom:8px}
+.bk-back{display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:var(--bk-gold);padding:14px 0 0;min-height:44px}
+.bk-error{color:#ffc7c7;font-size:.84rem;margin-top:12px}
+.bk-review dl{margin:0 0 15px}
+.bk-review dl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #d5ad8236;font-size:.9rem}
+.bk-review dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.bk-review dt{color:var(--bk-gold)}
+.bk-benefits{margin:20px 5px 0;border:1px solid #e6a58fbd;border-radius:18px;padding:17px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:radial-gradient(ellipse at 8% 0%,#8f3d9d90,transparent 42%),radial-gradient(ellipse at 100% 100%,#b34c8466,transparent 42%),#201425;box-shadow:inset 0 1px 5px #f1a6d530}
+.bk-benefits>div{display:flex;align-items:center;justify-content:center;gap:18px;padding:3px 14px;border-right:1px solid #d5ad8277}
+.bk-benefits>div:last-child{border:0}
+.bk-benefits svg{color:var(--bk-gold);flex-shrink:0}
+.iradora .bk-benefits h2{font:400 clamp(1.1rem,1.8vw,1.95rem)/1.2 Georgia,serif;margin-bottom:4px}
+.bk-benefits p{font:400 clamp(.8rem,1.1vw,1rem)/1.4 Georgia,serif}
+.bk-note{font-size:.7rem;line-height:1.5;color:#c5b4be;margin:13px 0 0}
+.iradora:has(.ir-booking-page) .ir-footer{margin-top:0;padding:9px 0 22px;gap:10px;border:0;background:none}
+.iradora:has(.ir-booking-page) .ir-footer h2,.iradora:has(.ir-booking-page) .ir-footer .ir-kicker,.iradora:has(.ir-booking-page) .ir-footer>.ir-btn{display:none}
+.iradora:has(.ir-booking-page) .ir-footer p:not(.ir-kicker){font-size:.75rem;margin:0}
+@media(max-width:850px){
+ .ir-booking-page{--bk-gutter:clamp(12px,3.5vw,25px)}
+ .iradora:has(.ir-booking-page) .ir-header{min-height:72px;padding:10px max(18px,5vw)}
+ .iradora:has(.ir-booking-page) .ir-mobile-menu summary{border:0;border-radius:0;color:#f3e8dc}
+ .bk-hero{display:block;min-height:0;padding:13px max(20px,5.6vw) 0}
+ .bk-art{display:none}
+ .bk-copy{width:100%}
+ .bk-copy::after{content:"";display:block;margin:10px calc(-1 * max(20px,5.6vw)) 0;height:clamp(105px,29vw,220px);background:linear-gradient(180deg,#100c15,transparent 30%,#100c1522 80%),url('/images/page-background-mobile.webp') center 53%/cover}
+ .bk-kicker{font-size:.62rem;letter-spacing:.22em;margin-bottom:8px}
+ .iradora .bk-copy h1{font-size:clamp(2rem,8.5vw,4rem);line-height:1.02;margin-bottom:9px}
+ .bk-intro{font-size:clamp(1rem,3.8vw,1.3rem);line-height:1.35}
+ .bk-content{margin-top:0}
+ .bk-shell{background:none;border:0;padding:0;box-shadow:none}
+ .bk-progress{padding:10px 0 13px;margin:0;border-bottom:0;background:linear-gradient(110deg,#301a3b4a,#100c15);border-radius:12px 12px 0 0}
+ .bk-progress li:not(:last-child)::after{top:17px;left:calc(50% + 19px);width:calc(100% - 38px)}
+ .bk-step-icon{width:35px;height:35px;margin-bottom:6px}
+ .bk-step-icon svg{width:18px;height:18px}
+ .bk-step-label,.bk-progress small{display:none}
+ .bk-step-mobile{display:block;font:400 .75rem/1.3 Georgia,serif}
+ .bk-columns{display:block}
+ .bk-stage{padding:15px 12px 14px;border-radius:16px;background:linear-gradient(135deg,#24162b66,#130e18)}
+ .iradora .bk-heading{font-size:clamp(1.42rem,5.9vw,2.3rem);gap:9px;margin-bottom:14px}
+ .bk-desktop-heading{display:none}
+ .bk-mobile-heading{display:inline}
+ .bk-service-grid{grid-template-columns:1fr;gap:9px}
+ .bk-service{aspect-ratio:auto;min-height:clamp(83px,21vw,125px);border-radius:13px;padding:7px 34px 7px 10px;background:#16101b}
+ .bk-service img{position:absolute;inset:5px auto 5px 5px;width:clamp(72px,21%,105px);height:calc(100% - 10px);border-radius:9px;border:1px solid #d5ad8250}
+ .bk-service-shade{display:none}
+ .bk-service-copy{position:relative;inset:auto;display:flex;flex-direction:row;align-items:center;gap:9px;margin-left:calc(clamp(72px,22%,105px) + 10px);min-height:65px}
+ .bk-service-copy svg{width:27px;height:27px}
+ .bk-service-copy strong{font-size:clamp(1rem,4.1vw,1.4rem);line-height:1.08}
+ .bk-service-copy small{font-size:.76rem;line-height:1.2}
+ .bk-radio{width:23px;height:23px;right:9px;top:calc(50% - 11.5px)}
+ .bk-radio svg{width:15px;height:15px}
+ .bk-summary{display:none}
+ .bk-mobile-action{display:block;margin-top:20px}
+ .bk-mobile-action .bk-primary{min-height:48px}
+ .bk-package-grid{grid-template-columns:1fr;gap:10px}
+ .bk-package{min-height:120px;padding:14px 40px 14px 16px;gap:7px}
+ .bk-fields{grid-template-columns:1fr;gap:13px}
+ .bk-benefits{grid-template-columns:1fr;margin:18px 0 0;padding:8px 15px}
+ .bk-benefits>div{justify-content:flex-start;padding:12px 4px;gap:14px;border-right:0;border-bottom:1px solid #d5ad824a}
+ .bk-benefits svg{width:31px;height:31px}
+ .bk-note{font-size:.65rem}
+ .iradora:has(.ir-booking-page) .ir-footer{margin:0 18px;padding-bottom:24px}
+}
+@media(max-width:350px){.bk-stage{padding-inline:9px}.bk-service-copy{gap:6px}.bk-service-copy svg{width:21px;height:21px}.bk-service-copy small{font-size:.7rem}}

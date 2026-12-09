@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MapPin, Mail, MessageCircle, Instagram, Facebook, Youtube, ArrowRight, Zap, Mountain, Heart } from "lucide-react";
+import { MapPin, Mail, Instagram, Facebook, Youtube, ArrowRight, Zap, Mountain, Heart } from "lucide-react";
 import ContactForm from "./ContactForm";
 import "./contact.css";
 
@@ -41,9 +41,9 @@ export default function Contact() {
               <span className="ct-method-icon"><Mail aria-hidden="true"/></span>
               <div><h3>Email</h3><p>Contact address coming soon</p></div>
             </div>
-            <div className="ct-method">
-              <span className="ct-method-icon"><MessageCircle aria-hidden="true"/></span>
-              <div><h3>WhatsApp</h3><p>Quick and easy chat</p>
+            <div className="ct-method ct-whatsapp-method">
+              <span className="ct-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.6 8.6 0 0 1-12.8 7.5L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.2Z"/><path d="M8.2 7.5c-.6 0-1 .6-1 1.4 0 2.8 3.2 6 6 6.7.9.2 2-.3 2.3-1 .2-.5.2-.8-.3-1l-2-1c-.4-.2-.6-.1-.9.2l-.6.7c-1.6-.7-2.8-1.8-3.4-3.3l.7-.7c.2-.3.2-.5.1-.8l-.6-1.8c-.2-.4-.5-.4-.9-.4Z"/></svg></span>
+              <div><h3>WhatsApp</h3><p>Quick and easy chat · coming soon</p>
                 <button className="ir-btn outline ct-whatsapp" disabled type="button" title="WhatsApp number not yet configured">Message on WhatsApp <ArrowRight size={16}/></button>
               </div>
             </div>

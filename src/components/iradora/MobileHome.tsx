@@ -7,7 +7,7 @@ const shortcuts = [
   { title: "Portfolio", subtitle: "Explore my work", href: "/portfolio", Icon: Camera },
   { title: "Services", subtitle: "Tailored photography", href: "/services", Icon: Layers },
   { title: "The Experience", subtitle: "Relaxed & natural", href: "/about", Icon: PawPrint },
-  { title: "Book a Session", subtitle: "Let's create together", href: "/#contact", Icon: CalendarDays },
+  { title: "Book a Session", subtitle: "Let's create together", href: "/booking", Icon: CalendarDays },
 ];
 const featured = ["in-motion", "portrait-study", "together", "companion"].map(id => photos.find(photo => photo.id === id)!);
 const serviceIcons = { animals: PawPrint, landscape: Mountain, portraits: UserRound, weddings: Heart, creative: Sparkles };
@@ -73,7 +73,7 @@ export default function MobileHome() {
       <div className="mh-booking-copy">
         <p className="mh-kicker">Let's create something unique</p>
         <h2 id="mh-booking-title">Book Your Session Today</h2>
-        <Button href="/#contact">Book a Session</Button>
+        <Button href="/booking">Book a Session</Button>
       </div>
     </section>
   </div>;

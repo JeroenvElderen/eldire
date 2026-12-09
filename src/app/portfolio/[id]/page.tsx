@@ -76,7 +76,7 @@ export default async function Photo({params}:PageProps) {
         <h2 id="pd-booking-title">Inspired by This Image?</h2>
         <p>Let's create something just as special, together.</p>
       </div>
-      <Link href="/#contact" className="ir-btn">Book a Session <ArrowRight size={16}/></Link>
+      <Link href="/booking" className="ir-btn">Book a Session <ArrowRight size={16}/></Link>
     </section>
     <div className="pd-credit"><PreviewNote/></div>
   </article>;

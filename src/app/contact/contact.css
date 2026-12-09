@@ -208,7 +208,7 @@
   .ct-send svg { width:21px;height:21px; }
   .ct-status { font-size:.68rem; }
   .ct-methods { gap:13px; }
-  .ct-method { grid-template-columns:38px minmax(0,1fr);gap:11px;align-items:center; }
+  .ct-method { grid-template-columns:38px minmax(0,1fr);gap:11px;align-items:start; }
   .ct-method-icon { width:38px;height:38px;border-radius:10px; }
   .ct-method-icon svg { width:23px;height:23px; }
   .iradora .ct-method h3 { font-size:1rem;margin:0 0 3px; }
@@ -227,3 +227,8 @@
   .iradora:has(.ir-contact-page) .ir-footer { margin:0 max(18px,5vw);padding-bottom:24px; }
 }
 @media (max-width:350px) { .ct-panel { padding-inline:12px; } }
+
+/* Keep WhatsApp aligned with the label, not the combined text and button height. */
+.ct-method.ct-whatsapp-method { align-items:start; }
+.ct-whatsapp-method .ct-method-icon { align-self:start; }
+.ct-whatsapp-method .ct-whatsapp { margin-top:10px; }

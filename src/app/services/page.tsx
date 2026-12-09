@@ -32,7 +32,7 @@ export default function Services() {
         <h1 id="sv-title">Tailored Sessions<br/><em>For Every Story</em></h1>
         <p className="sv-intro">Professional photography services, designed around people, pets, and the moments that matter most.</p>
         <div className="sv-actions">
-          <Link className="ir-btn sv-primary" href="/#contact">Book a Session <ArrowRight size={17}/></Link>
+          <Link className="ir-btn sv-primary" href="/booking">Book a Session <ArrowRight size={17}/></Link>
           <a className="ir-btn outline" href="#sv-disciplines">Explore Services</a>
         </div>
       </div>
@@ -70,7 +70,7 @@ export default function Services() {
         <h2 id="sv-booking-title">Bring Your Vision to Life</h2>
         <p>Enquire today and let's plan something unique together.</p>
       </div>
-      <Link href="/#contact" className="ir-btn sv-primary">Book a Session <ArrowRight size={17}/></Link>
+      <Link href="/booking" className="ir-btn sv-primary">Book a Session <ArrowRight size={17}/></Link>
     </section>
 
     <div className="sv-note"><PreviewNote/><p>Service availability and packages will be confirmed before bookings open.</p></div>

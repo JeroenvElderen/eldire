@@ -25,7 +25,7 @@ export default function Portfolio() {
         <h2 id="pf-booking-title">Your Story, Captured</h2>
         <p>Interested in a session or a custom project?<br/>Let's bring your vision to life.</p>
       </div>
-      <Link href="/#contact" className="ir-btn">Book a Session <ArrowRight size={16}/></Link>
+      <Link href="/booking" className="ir-btn">Book a Session <ArrowRight size={16}/></Link>
     </section>
   </div>;
 }

@@ -60,7 +60,7 @@ export default function About() {
         <ul className="ab-checks">
           {philosophy.map(label=><li key={label}><CircleCheck size={26} strokeWidth={1.5} aria-hidden="true"/><span>{label}</span></li>)}
         </ul>
-        <Link href="/#contact" className="ir-btn ab-primary ab-mobile-book">Book a Session <ArrowRight size={17}/></Link>
+        <Link href="/booking" className="ir-btn ab-primary ab-mobile-book">Book a Session <ArrowRight size={17}/></Link>
       </section>
 
       <section className="ab-process" aria-labelledby="ab-process-title">
@@ -80,7 +80,7 @@ export default function About() {
           <p className="ab-kicker">My Vision</p>
           <h2 id="ab-vision-title">Timeless Photography<br/><em>for Meaningful</em> Moments</h2>
         </div>
-        <Link href="/#contact" className="ir-btn ab-primary">Book a Session <ArrowRight size={17}/></Link>
+        <Link href="/booking" className="ir-btn ab-primary">Book a Session <ArrowRight size={17}/></Link>
       </section>
       <div className="ab-note"><PreviewNote/><p>The photographer portrait is a generated concept illustration, not a photograph of Jeroen. The specialties and process describe the creative direction; session availability will be confirmed before bookings open.</p></div>
     </div>
