@@ -52,8 +52,8 @@
     font-size: clamp(2.55rem, 11vw, 4.5rem); line-height: 1.01;
     letter-spacing: -.055em; overflow-wrap: break-word;
   }
-  .ir-hero h1 br { display:none; }
-  .ir-hero h1 em::before { content:" "; }
+  .ir-hero h1 br { display:initial; }
+  .ir-hero h1 em { display:inline; }
   .ir-kicker { font-size:.63rem; letter-spacing:.22em; gap:10px; margin-bottom:13px; }
   .ir-kicker:after { width:38px; flex-shrink:0; }
   .ir-lede { font-size: 1.12rem; line-height: 1.52; margin: 15px 0 23px; }
