@@ -54,8 +54,8 @@
   .mh-scroll { position:absolute; left:calc(50% - 19px); bottom:8px; width:38px; height:38px; display:grid; place-items:center; color:#f1ddca; }
   .mh-work { padding:0 calc(var(--mh-gutter) + 7px); scroll-margin-top:12px; }
   .mh-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 11px; }
-  .mh-angle { display:block; overflow:hidden; transform:skewX(-7deg); border:1px solid #d5aa7d8c; border-radius:14px; background:#221b24; isolation:isolate; }
-  .mh-angle img { width:114%; max-width:none; height:100%; object-fit:cover; transform:skewX(7deg) translateX(-6%); }
+  .mh-angle { display:block; overflow:hidden; transform:none; border:1px solid #d5aa7d8c; border-radius:14px; background:#221b24; isolation:isolate; }
+  .mh-angle img { width:100%; max-width:100%; height:100%; object-fit:cover; transform:none; }
   .mh-gallery .mh-angle { aspect-ratio:1.62; }
   .mh-work .ir-preview { font-size:.65rem; margin:10px 0 0; line-height:1.45; }
   .mh-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:17px var(--mh-gutter) 0; border-bottom:1px solid #e4bb8e36; padding-bottom:8px; }

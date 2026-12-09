@@ -1,0 +1,120 @@
+/* Shared Iradora masonry system. Straight edges, varied tile sizes, no skew. */
+.iradora :is(.ir-frame,.pf-tile,.mh-angle) {
+  clip-path:none; transform:none; border-radius:18px;
+  border:1px solid #d5aa7d40;
+}
+.iradora :is(.ir-frame,.pf-tile,.mh-angle) > img {
+  width:100%; max-width:100%; height:100%; object-fit:cover; transform:none;
+}
+.iradora :is(.ir-photo,.pf-tile,.mh-gallery>a):hover > img { transform:scale(1.035); }
+.iradora .ir-viewer > img { object-fit:contain; transform:none; }
+.iradora .ir-editorial .ir-frame:hover > img { transform:none; }
+
+/* Dense grid packing with varying column and row spans, rather than distorted photos. */
+.iradora :is(.ir-mosaic,.ir-mosaic.compact,.pf-gallery,.mh-gallery) {
+  display:grid; grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:clamp(48px,5.8vw,91px); grid-auto-flow:row dense;
+  gap:10px; padding:0; align-items:stretch;
+}
+.iradora :is(.ir-mosaic,.ir-mosaic.compact,.pf-gallery,.mh-gallery) > :is(.ir-photo,.pf-tile,.mh-angle) {
+  grid-column:span 4; grid-row:span 3; min-width:0; min-height:0;
+  aspect-ratio:auto; overflow:hidden; transform:none; border-radius:17px;
+}
+/* Six-item rhythm: a tall feature, two wider photographs, three smaller panels. */
+@media (min-width:851px) {
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+1):nth-last-child(n+6) { grid-column:span 4; grid-row:span 6; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+2):nth-last-child(n+5),
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+4):nth-last-child(n+3) { grid-column:span 5; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+3):nth-last-child(n+4),
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+5):nth-last-child(n+2) { grid-column:span 3; grid-row:span 2; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+6) { grid-column:span 3; grid-row:span 2; }
+  /* Explicitly handle partial groups so small filtered collections remain balanced. */
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+1):nth-last-child(5) { grid-column:span 4; grid-row:span 6; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+2):nth-last-child(4),
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+3):nth-last-child(3) { grid-column:span 4; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+4):nth-last-child(2) { grid-column:span 5; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+5):last-child { grid-column:span 3; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+1):nth-last-child(4) { grid-column:span 7; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+2):nth-last-child(3) { grid-column:span 5; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+3):nth-last-child(2) { grid-column:span 5; grid-row:span 2; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+4):last-child { grid-column:span 7; grid-row:span 2; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+1):nth-last-child(3) { grid-column:span 6; grid-row:span 5; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+2):nth-last-child(2) { grid-column:span 6; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+3):last-child { grid-column:span 6; grid-row:span 2; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+1):nth-last-child(2) { grid-column:span 7; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+2):last-child { grid-column:span 5; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery) > :nth-child(6n+1):last-child { grid-column:1/-1; grid-row:span 4; }
+}
+/* Service mosaics: wide and narrow cards with legible captions. */
+.iradora .ir-service-grid {
+  display:grid; grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:clamp(105px,11vw,155px); grid-auto-flow:row dense; gap:12px;
+}
+.iradora .ir-service-grid > .ir-service {
+  grid-column:span 5; grid-row:span 2; height:auto; min-width:0; min-height:0;
+  display:block; border-radius:18px;
+}
+.iradora .ir-service-grid > .ir-service:nth-child(4n+1),
+.iradora .ir-service-grid > .ir-service:nth-child(4n+4) { grid-column:span 7; }
+.iradora .ir-service-grid > .ir-service:nth-child(4n+3),
+.iradora .ir-service-grid > .ir-service:nth-child(4n+4) { grid-row:span 2; }
+.iradora .ir-service-grid > .ir-service:last-child:nth-child(odd) { grid-column:1/-1; }
+.iradora .ir-service-grid > .ir-service > img { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; object-fit:cover; }
+.iradora .ir-service-grid > .ir-service > div {
+  position:absolute; inset:auto 0 0; padding:55px 20px 20px;
+  background:linear-gradient(transparent,#100e13e8 45%,#100e13f7);
+}
+.iradora .ir-service-grid .ir-service svg { position:absolute; right:20px; bottom:20px; }
+.iradora .ir-service-grid .ir-service small { padding-right:25px; }
+.iradora .ir-service-grid .ir-service h3 { margin-bottom:7px; }
+.iradora .ir-service-grid .ir-service p { max-width:43ch; }
+
+@media (max-width:850px) {
+  .iradora :is(.ir-mosaic,.ir-mosaic.compact,.pf-gallery,.mh-gallery) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:clamp(49px,14vw,90px); gap:8px;
+  }
+  .iradora :is(.ir-mosaic,.ir-mosaic.compact,.pf-gallery,.mh-gallery) > :is(.ir-photo,.pf-tile,.mh-angle) {
+    grid-column:span 1; grid-row:span 2; aspect-ratio:auto; border-radius:13px;
+  }
+  .iradora :is(.ir-mosaic,.pf-gallery,.mh-gallery) > :nth-child(4n+1):nth-last-child(n+4),
+  .iradora :is(.ir-mosaic,.pf-gallery,.mh-gallery) > :nth-child(4n+3):nth-last-child(n+2) { grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery,.mh-gallery) > :nth-child(4n+1):nth-last-child(3) { grid-column:1/-1; grid-row:span 3; }
+  .iradora :is(.ir-mosaic,.pf-gallery,.mh-gallery) > :nth-child(4n+1):last-child { grid-column:1/-1; grid-row:span 3; }
+  .iradora .pf-gallery > .pf-mobile-hidden { display:none; }
+  .iradora .mh-work { padding-inline:var(--mh-gutter); }
+  .iradora .mh-about-art { margin-inline:0; }
+  .iradora .mh-about-art > img { transform:none; }
+  .iradora :is(.ir-service-grid,.mh-service-track) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-columns:auto; grid-auto-rows:clamp(103px,27vw,140px);
+    grid-auto-flow:row dense; gap:9px; overflow:visible; scroll-snap-type:none;
+  }
+  .iradora .mh-service-track { padding:3px var(--mh-gutter) 10px; }
+  .iradora :is(.ir-service-grid,.mh-service-track) > :is(.ir-service,.mh-service) {
+    grid-column:span 1; grid-row:span 2; height:auto; min-height:0; min-width:0; aspect-ratio:auto;
+    border-radius:14px; scroll-snap-align:none;
+  }
+  .iradora :is(.ir-service-grid,.mh-service-track) > :is(.ir-service,.mh-service):first-child { grid-column:1/-1; grid-row:span 2; }
+  .iradora :is(.ir-service-grid,.mh-service-track) > :is(.ir-service,.mh-service):nth-child(4n+2):nth-last-child(n+4),
+  .iradora :is(.ir-service-grid,.mh-service-track) > :is(.ir-service,.mh-service):nth-child(4n+4):nth-last-child(n+2) { grid-row:span 3; }
+  .iradora :is(.ir-service-grid,.mh-service-track) > :is(.ir-service,.mh-service):last-child:nth-child(even) { grid-column:1/-1; grid-row:span 2; }
+  .iradora .ir-service-grid > .ir-service > div { padding:46px 12px 14px; }
+  .iradora .ir-service-grid .ir-service h3 { font-size:clamp(1.02rem,4.2vw,1.55rem); line-height:1.12; }
+  .iradora .ir-service-grid .ir-service p { font-size:.75rem; line-height:1.35; }
+  .iradora .ir-service-grid .ir-service small { margin:7px 0 0; font-size:.65rem; }
+  .iradora .ir-service-grid .ir-service svg { right:10px; bottom:12px; width:17px; }
+  .iradora .mh-service-copy { left:12px; right:11px; bottom:13px; }
+  .iradora .mh-service h3 { font-size:clamp(1.1rem,4.5vw,1.65rem); line-height:1.1; }
+  .iradora .mh-service:first-child h3 { font-size:clamp(1.5rem,6vw,2.1rem); }
+}
+@media (min-width:761px) and (max-width:850px) {
+  .iradora .pf-gallery > .pf-mobile-hidden { display:block; }
+}
+@media (max-width:350px) {
+  .iradora .ir-service-grid > .ir-service > div { padding-inline:9px; }
+  .iradora .ir-service-grid .ir-service p { font-size:.72rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .iradora :is(.ir-photo,.pf-tile,.mh-gallery>a) > img { transition:none; }
+}
