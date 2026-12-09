@@ -331,3 +331,25 @@
   .pd-booking-copy > p:last-child { font-size:.86rem; }
   .pd-credit .ir-preview { font-size:.65rem; }
 }
+
+/* Editorial context rows from the approved photo detail mockup. */
+.pd-context {
+  list-style:none; padding:0; margin:clamp(17px,2vw,29px) 0 0;
+  border-top:1px solid #d8aa7b45;
+}
+.pd-context li {
+  display:flex; align-items:center; gap:clamp(13px,1.5vw,23px);
+  min-height:clamp(45px,3.8vw,60px); padding:7px 8px;
+  border-bottom:1px solid #d8aa7b38;
+  color:#f1e7df; font:400 clamp(.82rem,1.05vw,1.02rem)/1.4 Arial,sans-serif;
+}
+.pd-context li svg { flex-shrink:0; color:#edc18b; }
+@media (max-width:850px) {
+  .pd-context { margin-top:12px; }
+  .pd-context li { min-height:42px; gap:12px; padding:6px 3px; font-size:.84rem; }
+  .pd-context li svg { width:23px; height:23px; }
+  .pd-related { margin-top:18px; }
+  .pd-viewer { border-radius:12px; }
+  .pd-arrow { background:#151017b8; }
+  .pd-expand { background:#151017b8; border-color:#d8aa7b65; }
+}

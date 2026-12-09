@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, PawPrint, Mountain, Sun, UserRound, Heart, Camera, Sparkles } from "lucide-react";
 import { photos } from "@/components/iradora/data";
 import PhotoViewer from "@/components/iradora/PhotoViewer";
 import { PreviewNote } from "@/components/iradora/Site";
@@ -29,6 +29,17 @@ export default async function Photo({params}:PageProps) {
     ...others.filter(item => item.category === photo.category),
     ...others.filter(item => item.category !== photo.category),
   ].slice(0,6);
+  // Editorial descriptors for illustrative preview images, not EXIF or booking records.
+  // Replace these alongside the actual portfolio photographs.
+  const contextById: Record<string, {label:string; Icon:typeof Camera}[]> = {
+    "golden-hour": [{label:"Animal Photography",Icon:PawPrint},{label:"Outdoor Session",Icon:Mountain},{label:"Golden Hour",Icon:Sun}],
+    "in-motion": [{label:"Animal Photography",Icon:PawPrint},{label:"Outdoor Session",Icon:Mountain},{label:"Action Photography",Icon:Camera}],
+    "portrait-study": [{label:"Portrait Photography",Icon:UserRound},{label:"Expression & Character",Icon:Sparkles}],
+    "together": [{label:"Wedding Photography",Icon:Heart},{label:"Connection & Emotion",Icon:Sparkles}],
+    "companion": [{label:"Animal Photography",Icon:PawPrint},{label:"Animal Portrait",Icon:Camera}],
+    "celebration": [{label:"Event Photography",Icon:Camera},{label:"Celebration",Icon:Sparkles}],
+  };
+  const context = contextById[photo.id] ?? [];
   const words = photo.title.split(" ");
   const last = words.length > 1 ? words.pop() : null;
 
@@ -43,6 +54,7 @@ export default async function Photo({params}:PageProps) {
       <PhotoViewer id={id}/>
       <div className="pd-story">
         <p>{photo.description}</p>
+        {context.length > 0 && <ul className="pd-context" aria-label="Photographic themes">{context.map(({label,Icon}) => <li key={label}><Icon size={28} strokeWidth={1.4} aria-hidden="true"/><span>{label}</span></li>)}</ul>}
       </div>
     </div>
 
