@@ -1,0 +1,238 @@
+/* Services: approved desktop and mobile composition. All rules are page-specific. */
+.ir-services-page {
+  --sv-gold:#eac294;
+  --sv-ivory:#f6eee7;
+  --sv-border:#c99e776b;
+  --sv-gutter:clamp(22px,3.2vw,52px);
+  position:relative; isolation:isolate; min-width:0;
+  max-width:1920px; margin-inline:auto; padding-bottom:14px;
+  color:var(--sv-ivory); background:#100d15;
+}
+.iradora:has(.ir-services-page) { background:#100d15; }
+.iradora:has(.ir-services-page) .ir-header {
+  background:#100d15; border-bottom:0; padding-block:15px;
+}
+.iradora:has(.ir-services-page) .ir-header>nav a[href="/services"] {
+  color:var(--gold); position:relative;
+}
+.iradora:has(.ir-services-page) .ir-header>nav a[href="/services"]::after {
+  content:""; position:absolute; left:0; right:0; bottom:-12px; height:2px;
+  background:linear-gradient(90deg,transparent,#ffbf83,transparent);
+  box-shadow:0 0 12px #f4a36a99;
+}
+.iradora:has(.ir-services-page) .ir-brand svg { color:var(--gold); }
+.sv-hero {
+  isolation:isolate; position:relative; overflow:hidden;
+  min-height:clamp(290px,27vw,435px);
+  display:flex; align-items:center;
+  padding:35px max(var(--sv-gutter),6.4%) 28px;
+}
+.sv-hero-landscape,.sv-hero-dog,.sv-hero-shade { position:absolute; inset:0; pointer-events:none; }
+.sv-hero-landscape {
+  z-index:-4; background:url('/images/page-background-4k.webp') center 55%/cover no-repeat;
+}
+.sv-hero-dog {
+  z-index:-3; left:43%; right:0; bottom:-9%;
+  background:url('/images/hero.webp') center 38%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);
+  mask-image:linear-gradient(90deg,transparent,#000 24%);
+}
+.sv-hero-shade {
+  z-index:-2;
+  background:linear-gradient(90deg,#100d15fa 0%,#100d15e8 27%,#100d154d 52%,transparent 72%),
+    linear-gradient(0deg,#100d15 0%,#100d1500 20%);
+}
+.sv-hero::after {
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%239e4cc5' stop-opacity='0'/%3E%3Cstop offset='.38' stop-color='%239e4cc5' stop-opacity='.52'/%3E%3Cstop offset='1' stop-color='%239e4cc5' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='11'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)'%3E%3Cpath d='M-40 360 C170 80 350 10 620 15 S980 10 1240 -110' stroke-width='26' filter='url(%23b)'/%3E%3Cpath d='M-40 360 C170 80 350 10 620 15 S980 10 1240 -110' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:100% 100%;
+}
+.sv-hero-copy { width:min(55%,660px); min-width:0; }
+.sv-kicker {
+  display:flex;align-items:center;gap:12px;
+  font:500 .72rem/1.5 Arial,sans-serif; text-transform:uppercase;
+  letter-spacing:.27em; color:#f2e5d7; margin:0 0 12px;
+}
+.sv-kicker::after {
+  content:"";width:clamp(50px,10vw,170px);height:1px;
+  background:linear-gradient(90deg,#efbc86,transparent);flex-shrink:0;
+}
+.iradora .sv-hero h1 {
+  font:400 clamp(2.7rem,4.35vw,5.25rem)/1.01 Georgia,"Times New Roman",serif;
+  letter-spacing:-.043em;color:var(--sv-ivory);margin:0 0 16px;
+}
+.sv-hero h1 em { color:var(--sv-gold);font-style:italic; }
+.sv-intro { max-width:43ch;font-size:clamp(.95rem,1.3vw,1.25rem);line-height:1.55;color:#f4e9e3; }
+.sv-actions { display:flex;gap:14px;flex-wrap:wrap;margin-top:22px; }
+.sv-actions .ir-btn { min-width:clamp(160px,14vw,230px);min-height:44px; }
+.sv-actions .ir-btn.outline { color:var(--sv-gold);background:#100d15b3;border-color:#e4b580; }
+.ir-services-page .sv-primary {
+  background:linear-gradient(180deg,#ffdab3 0%,#e8a267 100%);
+  border-color:#ffcf9f;color:#201208;font-weight:600;
+  box-shadow:inset 0 1px 5px #ffe5c966;
+}
+.sv-catalogue { position:relative;z-index:1;margin:0 var(--sv-gutter);scroll-margin-top:15px; }
+.sv-masonry {
+  display:grid;grid-template-columns:1.12fr 1.06fr .96fr .94fr;
+  grid-template-areas:"animals landscape portraits weddings" "animals creative portraits weddings";
+  grid-template-rows:1.13fr .87fr;
+  height:clamp(365px,34vw,575px);gap:10px;
+}
+.sv-card-animals { grid-area:animals; }
+.sv-card-landscape { grid-area:landscape; }
+.sv-card-portraits { grid-area:portraits; }
+.sv-card-weddings { grid-area:weddings; }
+.sv-card-creative { grid-area:creative; }
+.sv-card {
+  position:relative;isolation:isolate;display:block;min-width:0;min-height:0;
+  overflow:hidden;border:1px solid var(--sv-border);border-radius:16px;
+  background:#1b141b;transform:none;clip-path:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.sv-card:hover,.sv-card:focus-visible { border-color:#e5b580;box-shadow:0 0 20px #e6a76a2b; }
+.sv-card-image {
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  max-width:none;object-fit:cover;object-position:center;z-index:-3;
+  transition:transform .35s;
+}
+.sv-card:hover .sv-card-image { transform:scale(1.035); }
+.sv-card-gradient {
+  position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(0deg,#120e14fa 0%,#120e14ee 16%,#120e14a3 39%,transparent 69%);
+}
+.sv-card-animals .sv-card-image { object-position:50% 31%; }
+.sv-card-landscape .sv-card-image { object-position:42% 60%; }
+.sv-card-portraits .sv-card-image { object-position:50% 25%; }
+.sv-card-weddings .sv-card-image { object-position:50% 32%; }
+.sv-card-creative .sv-card-image { object-position:50% 72%; }
+.sv-card-content { position:absolute;inset:auto 0 0;padding:16px clamp(13px,2vw,32px) 25px; }
+.sv-card-icon { color:var(--sv-gold);width:clamp(26px,3.2vw,43px);height:clamp(26px,3.2vw,43px);margin-bottom:5px; }
+.iradora .sv-card h2 {
+  font:400 clamp(1.45rem,2.1vw,2.6rem)/1.05 Georgia,serif;
+  letter-spacing:-.04em;color:var(--sv-ivory);margin:0 0 9px;
+}
+.sv-card p { color:#eee2db;font-size:clamp(.76rem,1vw,.99rem);line-height:1.4;max-width:31ch; }
+.sv-card-arrow {
+  display:grid;place-items:center;width:37px;height:37px;
+  color:var(--sv-gold);border:1px solid var(--sv-gold);border-radius:50%;
+  position:absolute;bottom:15px;right:13px;
+}
+.sv-card-animals .sv-card-content { padding-bottom:65px; }
+.sv-card-animals .sv-card-arrow { left:clamp(13px,2vw,32px);right:auto; }
+.sv-card-portraits .sv-card-content,.sv-card-weddings .sv-card-content { padding-bottom:65px; }
+.sv-card-landscape .sv-card-content,.sv-card-creative .sv-card-content { padding:8px 45px 13px 15px; }
+.sv-card-landscape .sv-card-icon,.sv-card-creative .sv-card-icon { width:31px;height:31px;margin-bottom:4px; }
+.iradora .sv-card-landscape h2,.iradora .sv-card-creative h2 { font-size:clamp(1.15rem,1.75vw,2.1rem);margin-bottom:5px; }
+.sv-card-landscape .sv-card-arrow,.sv-card-creative .sv-card-arrow { width:34px;height:34px;bottom:15px;right:11px; }
+.sv-values {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:22px var(--sv-gutter);padding:0 12px;gap:0;
+}
+.sv-value { display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.5vw,25px);padding:6px clamp(9px,1.4vw,25px);border-right:1px solid #d5ad824a; }
+.sv-value:last-child { border-right:0; }
+.sv-value svg { color:var(--sv-gold);flex-shrink:0; }
+.iradora .sv-value h3 { font:400 clamp(1rem,1.3vw,1.45rem)/1.2 Georgia,serif;letter-spacing:-.02em;color:var(--sv-ivory); }
+.sv-value p { margin-top:5px;color:#ded3d1;font-size:clamp(.66rem,.84vw,.85rem);line-height:1.35; }
+.sv-booking {
+  margin:0 var(--sv-gutter);min-height:clamp(150px,13vw,230px);
+  padding:clamp(22px,4vw,65px);display:flex;justify-content:space-between;align-items:center;gap:25px;
+  border:1px solid #edb77ec4;border-radius:20px;overflow:hidden;
+  background-image:linear-gradient(90deg,#140f1bea,#140f1ba8 35%,#140f1b08 72%),linear-gradient(0deg,#100d1573,transparent 70%),url('/images/page-background-4k.webp');
+  background-size:cover;background-position:center,center,center 56%;
+  box-shadow:0 0 15px #e6aa7520,inset 0 1px 0 #f4ccaa30;
+}
+.sv-booking .sv-kicker { margin-bottom:8px; }
+.sv-booking .sv-kicker::after { width:60px; }
+.iradora .sv-booking h2 { font:italic 400 clamp(2rem,3.65vw,4.35rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0 0 10px;color:var(--sv-ivory); }
+.sv-booking-copy>p:last-child { color:#eee0db;font-size:clamp(.85rem,1.15vw,1.1rem);line-height:1.4; }
+.sv-booking>.ir-btn { min-width:clamp(185px,17vw,270px);flex-shrink:0; }
+.sv-note { margin:13px var(--sv-gutter) 0;color:#beafb9;font-size:.7rem;line-height:1.5; }
+.sv-note .ir-preview { font-size:inherit;margin:0 0 3px;color:inherit; }
+.iradora:has(.ir-services-page) .ir-footer { margin-top:0;padding:9px 0 22px;gap:10px;border:0;background:none; }
+.iradora:has(.ir-services-page) .ir-footer h2,
+.iradora:has(.ir-services-page) .ir-footer .ir-kicker,
+.iradora:has(.ir-services-page) .ir-footer>.ir-btn { display:none; }
+.iradora:has(.ir-services-page) .ir-footer p:not(.ir-kicker) { font-size:.75rem;margin:0; }
+@media (min-width:851px) and (max-width:1100px) {
+  .sv-masonry { height:415px; }
+  .sv-card-content { padding-inline:12px; }
+  .sv-card-animals .sv-card-arrow { left:12px; }
+  .sv-card-landscape .sv-card-content,.sv-card-creative .sv-card-content { padding-inline:10px 38px; }
+  .sv-card-landscape .sv-card-arrow,.sv-card-creative .sv-card-arrow { width:29px;height:29px;right:7px; }
+  .sv-value { gap:8px;padding-inline:8px; }
+  .sv-value svg { width:26px;height:26px; }
+}
+@media (max-width:850px) {
+  .ir-services-page { --sv-gutter:clamp(12px,3.7vw,28px);padding-bottom:6px; }
+  .iradora:has(.ir-services-page) .ir-header { min-height:72px;padding:10px max(18px,5vw); }
+  .iradora:has(.ir-services-page) .ir-mobile-menu summary { border:0;border-radius:0;color:#f3e8dc; }
+  .sv-hero {
+    min-height:0;padding:15px max(19px,5vw) 17px;display:block;
+    background:radial-gradient(ellipse at 100% 30%,#3b214c70,transparent 60%),#100d15;
+  }
+  .sv-hero-landscape,.sv-hero-dog,.sv-hero-shade { display:none; }
+  .sv-hero::after { background-size:200% 100%;background-position:right center;opacity:.85; }
+  .sv-hero-copy { width:100%; }
+  .sv-kicker { font-size:.62rem;letter-spacing:.23em;gap:9px;margin-bottom:10px; }
+  .sv-kicker::after { width:38px; }
+  .iradora .sv-hero h1 { font-size:clamp(2rem,8.25vw,4rem);line-height:1.02;letter-spacing:-.045em;margin-bottom:10px; }
+  .sv-intro { font-size:clamp(.85rem,3.45vw,1.07rem);line-height:1.43;max-width:34ch; }
+  .sv-actions { display:grid;grid-template-columns:1fr;gap:8px;margin:15px 3px 0; }
+  .sv-actions .ir-btn { width:100%;min-height:42px;padding:9px 15px;font-size:.85rem; }
+  .sv-catalogue { margin-inline:var(--sv-gutter); }
+  .sv-masonry {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"animals animals" "landscape portraits" "weddings creative";
+    grid-template-rows:clamp(105px,26vw,210px) repeat(2,clamp(130px,32vw,245px));
+    height:auto;gap:8px;
+  }
+  .sv-card { border-radius:13px; }
+  .sv-card-animals .sv-card-image { width:57%;object-position:center 35%; }
+  .sv-card-animals .sv-card-gradient { background:linear-gradient(90deg,transparent 20%,#140e16a6 43%,#140e16f5 60%,#140e16 100%); }
+  .sv-card-animals .sv-card-content {
+    left:53%;right:0;top:0;bottom:0;padding:9px 35px 9px 5px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .sv-card-animals .sv-card-arrow { left:auto;right:10px;bottom:calc(50% - 17px); }
+  .sv-card-gradient { background:linear-gradient(0deg,#120e14f7 0%,#120e14cd 23%,#120e1455 50%,transparent 76%); }
+  .sv-card-content,.sv-card-portraits .sv-card-content,.sv-card-weddings .sv-card-content,
+  .sv-card-landscape .sv-card-content,.sv-card-creative .sv-card-content { padding:7px 35px 10px 11px; }
+  .sv-card-icon,.sv-card-landscape .sv-card-icon,.sv-card-creative .sv-card-icon { width:24px;height:24px;margin-bottom:3px; }
+  .iradora .sv-card h2,.iradora .sv-card-landscape h2,.iradora .sv-card-creative h2 {
+    font-size:clamp(1.08rem,4.2vw,1.85rem);line-height:1.06;margin:0;letter-spacing:-.025em;
+  }
+  .sv-card p { display:none; }
+  .sv-card-arrow,.sv-card-landscape .sv-card-arrow,.sv-card-creative .sv-card-arrow {
+    width:32px;height:32px;right:8px;bottom:11px;
+  }
+  .sv-card-arrow svg { width:17px;height:17px; }
+  .sv-values { display:flex;flex-direction:column;gap:0;margin:13px max(24px,6.6vw) 15px;padding:0; }
+  .sv-value { justify-content:flex-start;gap:15px;padding:7px 12px;min-height:35px;border-right:0;border-bottom:1px solid #d5ad8240; }
+  .sv-value:last-child { border-bottom:0; }
+  .sv-value svg { width:22px;height:22px; }
+  .iradora .sv-value h3 { font:400 .86rem/1.25 Arial,sans-serif;letter-spacing:0; }
+  .sv-value p { display:none; }
+  .sv-booking {
+    margin:0 var(--sv-gutter);min-height:clamp(200px,49vw,340px);
+    padding:20px 17px 35px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:15px;
+    border-radius:16px;
+    background-image:linear-gradient(180deg,#1b1225b8 0%,#1b1225a6 45%,#100d1512 100%),url('/images/page-background-mobile.webp');
+    background-position:center,center 68%;
+  }
+  .sv-booking-copy { width:100%; }
+  .sv-booking .sv-kicker { margin-bottom:7px;font-size:.59rem; }
+  .sv-booking .sv-kicker::after { display:none; }
+  .iradora .sv-booking h2 { font-size:clamp(1.75rem,6.65vw,3.5rem);line-height:1.06;margin:0; }
+  .sv-booking-copy>p:last-child { display:none; }
+  .sv-booking>.ir-btn { min-width:65%;min-height:44px; }
+  .sv-note { font-size:.65rem; }
+  .iradora:has(.ir-services-page) .ir-footer { margin:0 max(18px,5vw);padding-bottom:24px; }
+}
+@media (max-width:350px) {
+  .sv-card-animals .sv-card-content { left:48%; }
+  .iradora .sv-card h2,.iradora .sv-card-landscape h2,.iradora .sv-card-creative h2 { font-size:1rem; }
+  .sv-card-arrow,.sv-card-landscape .sv-card-arrow,.sv-card-creative .sv-card-arrow { width:28px;height:28px;right:6px; }
+  .sv-card-content,.sv-card-portraits .sv-card-content,.sv-card-weddings .sv-card-content,
+  .sv-card-landscape .sv-card-content,.sv-card-creative .sv-card-content { padding-left:8px;padding-right:32px; }
+}
+@media(prefers-reduced-motion:reduce) { .sv-card,.sv-card-image { transition:none; } }
