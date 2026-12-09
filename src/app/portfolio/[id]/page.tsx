@@ -1,1 +1,71 @@
-import Link from "next/link";import {notFound} from "next/navigation";import {photos} from "@/components/iradora/data";import {Heading,PhotoGrid,PreviewNote} from "@/components/iradora/Site";import PhotoViewer from "@/components/iradora/PhotoViewer";export function generateStaticParams(){return photos.map(p=>({id:p.id}))}export default async function Photo({params}:{params:Promise<{id:string}>}){const {id}=await params;const p=photos.find(p=>p.id===id);if(!p)notFound();return <section className="ir-section"><Link className="ir-back" href="/portfolio">← Back to Portfolio</Link><div className="ir-detail"><PhotoViewer id={id}/><div><p className="ir-kicker">Portfolio / {p.category}</p><h1>{p.title}</h1><p className="ir-lede">{p.description}</p><PreviewNote/></div></div><Heading title="Related Works" link="View more in portfolio" href="/portfolio"/><PhotoGrid compact items={photos.filter(x=>x.id!==id).slice(0,5)}/></section>}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { photos } from "@/components/iradora/data";
+import PhotoViewer from "@/components/iradora/PhotoViewer";
+import { PreviewNote } from "@/components/iradora/Site";
+import "./photo-detail.css";
+
+type PageProps = { params: Promise<{id:string}> };
+
+export function generateStaticParams() {
+  return photos.map(photo => ({id:photo.id}));
+}
+
+export async function generateMetadata({params}:PageProps):Promise<Metadata> {
+  const {id} = await params;
+  const photo = photos.find(item => item.id === id);
+  return photo ? {title:photo.title,description:photo.description} : {title:"Photograph"};
+}
+
+export default async function Photo({params}:PageProps) {
+  const {id} = await params;
+  const photo = photos.find(item => item.id === id);
+  if (!photo) notFound();
+
+  const others = photos.filter(item => item.id !== id);
+  const related = [
+    ...others.filter(item => item.category === photo.category),
+    ...others.filter(item => item.category !== photo.category),
+  ].slice(0,6);
+  const words = photo.title.split(" ");
+  const last = words.length > 1 ? words.pop() : null;
+
+  return <article className="ir-photo-detail">
+    <Link href="/portfolio" className="pd-back"><ArrowLeft size={17}/> Back to Portfolio</Link>
+    <div className="pd-main">
+      <header className="pd-title">
+        <p className="pd-kicker">Portfolio <span>/</span> {photo.category}</p>
+        <h1>{words.join(" ")}{last && <> <em>{last}</em></>}</h1>
+        <div className="pd-rule" aria-hidden="true"/>
+      </header>
+      <PhotoViewer id={id}/>
+      <div className="pd-story">
+        <p>{photo.description}</p>
+        <PreviewNote/>
+      </div>
+    </div>
+
+    {related.length > 0 && <section className="pd-related" aria-labelledby="pd-related-title">
+      <div className="pd-heading">
+        <h2 id="pd-related-title">Related Works</h2>
+        <Link href="/portfolio">View More <span className="pd-desktop-label">in Portfolio</span><ArrowRight size={17}/></Link>
+      </div>
+      <div className={"pd-masonry pd-count-"+related.length}>
+        {related.map(item => <Link className="pd-tile" href={"/portfolio/"+item.id} key={item.id} aria-label={item.title}>
+          <img src={item.src} alt={"Illustrative preview: "+item.title} loading="lazy"/>
+        </Link>)}
+      </div>
+    </section>}
+
+    <section className="pd-booking" aria-labelledby="pd-booking-title">
+      <div className="pd-booking-copy">
+        <p className="pd-kicker">Let's create your story</p>
+        <h2 id="pd-booking-title">Inspired by This Image?</h2>
+        <p>Let's create something just as special, together.</p>
+      </div>
+      <Link href="/#contact" className="ir-btn">Book a Session <ArrowRight size={16}/></Link>
+    </section>
+  </article>;
+}
