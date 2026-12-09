@@ -1,19 +1,3 @@
-import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
-import "./globals.css";
-import { SiteShell } from "@/components/layout/SiteShell";
-import { site } from "@/config/site";
-
-export const metadata: Metadata = {
-  title: { default: "Eldire Photography | Wicklow, Ireland", template: "%s | Eldire Photography" },
-  description: site.description,
-};
-// Match the dark canvas when mobile browsers tint their surrounding UI.
-export const viewport: Viewport = {
-  themeColor: "#0e111c",
-  colorScheme: "dark",
-};
-
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en-IE"><body><SiteShell>{children}</SiteShell></body></html>;
-}
+import type {Metadata,Viewport} from "next";import type {ReactNode} from "react";import "./globals.css";import "./iradora.css";import {Header,Footer} from "@/components/iradora/Site";
+export const metadata:Metadata={title:{default:"Iradora Photography | Ireland",template:"%s | Iradora Photography"},description:"Independent photography portfolio and creative photography services in Wicklow, Ireland."};export const viewport:Viewport={themeColor:"#141119",colorScheme:"dark"};
+export default function Layout({children}:{children:ReactNode}){return <html lang="en-IE"><body><div className="iradora"><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/></div></body></html>}

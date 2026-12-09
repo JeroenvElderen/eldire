@@ -1,15 +1,1 @@
-import { Hero } from "@/components/home/Hero";
-import { Photography } from "@/components/home/Photography";
-import { Values } from "@/components/home/Values";
-import { About } from "@/components/home/About";
-import { Contact } from "@/components/home/Contact";
-
-export default function HomePage() {
-  return <>
-    <Hero />
-    <Photography />
-    <Values />
-    <About />
-    <Contact />
-  </>;
-}
+import {Hero,Button,Heading,PhotoGrid,ServicesGrid,Features,Editorial,PreviewNote} from "@/components/iradora/Site";export default function Home(){return <><Hero label="Iradora Photography" title={<>Capturing<br/><em>Connections</em></>} description="A visual story of personality, emotion and the moments that matter."><Button href="/portfolio">View Portfolio</Button><Button href="/services" outline>Our Services</Button></Hero><section className="ir-section ir-overlap"><PhotoGrid compact/><PreviewNote/></section><Features/><section className="ir-section"><Heading label="Photography services" title="Tailored Sessions" link="Explore all services" href="/services"/><ServicesGrid limit={4}/></section><Editorial title="The Photographer Behind the Lens" src="/images/gallery-dog.webp"><p>Photography inspired by curiosity, light and the character of every subject.</p><Button href="/about" outline>Learn more</Button></Editorial></>}
